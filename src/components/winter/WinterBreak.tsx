@@ -53,7 +53,9 @@ export function WinterBreak() {
       />
 
       <Container className="relative py-9 sm:py-14">
-        <p className="text-base font-semibold text-brand-accent-soft sm:text-lg">Liebe Kundinnen und Kunden,</p>
+        <p className="text-base font-semibold text-brand-accent-soft sm:text-lg">
+          Liebe Kundinnen und Kunden,
+        </p>
         <h2
           id="winterpause"
           className="mt-1 text-5xl leading-none font-bold tracking-tight sm:text-7xl lg:text-8xl"
@@ -81,10 +83,14 @@ export function WinterBreak() {
           </InfoItem>
           <InfoItem icon={<IconMail className="h-6 w-6" />} title="Anfragen über die Website">
             <p>
-              Anfragen können Sie uns jederzeit über unser Kontaktformular auf der Website zukommen lassen. Wir
-              kümmern uns schnellstmöglich nach unserer Rückkehr darum.
+              Anfragen können Sie uns jederzeit über unser Kontaktformular auf der Website zukommen lassen.
+              Wir kümmern uns schnellstmöglich nach unserer Rückkehr darum.
             </p>
-            <Button href={winterBreak.formHref} variant="secondary" className="mt-4 focus-visible:outline-white">
+            <Button
+              href={winterBreak.formHref}
+              variant="secondary"
+              className="mt-4 focus-visible:outline-white"
+            >
               Zum Kontaktformular
             </Button>
           </InfoItem>
@@ -107,20 +113,18 @@ export function WinterBreakBar() {
         <p className="flex gap-2.5">
           <IconSnowflake strokeWidth={1.2} className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-soft" />
           <span>
-            <strong>Winterpause {winterBreak.period}.</strong> Ab Montag, den 04.01.2027, sind wir wieder für
-            Sie da.
+            <strong>Winterpause {winterBreak.period}.</strong> Ab Montag, den 04.01.2027, sind wir wieder da.
           </span>
         </p>
-        <p className="pl-7.5 lg:pl-0">
-          Dringender Notfall:{" "}
-          <a
-            href={winterBreak.emergencyHref}
-            className="inline-block py-1 font-bold whitespace-nowrap underline underline-offset-4 focus-visible:outline-white"
-          >
-            {winterBreak.emergencyDisplay}
-          </a>
-          <span aria-hidden="true" className="mx-3 text-white/40">
-            |
+        <p className="flex flex-wrap items-baseline gap-x-5 pl-7.5 lg:pl-0">
+          <span>
+            <span className="hidden sm:inline">Dringender </span>Notfall:{" "}
+            <a
+              href={winterBreak.emergencyHref}
+              className="inline-block py-1 font-bold whitespace-nowrap underline underline-offset-4 focus-visible:outline-white"
+            >
+              {winterBreak.emergencyDisplay}
+            </a>
           </span>
           <Link
             href={winterBreak.formHref}
