@@ -6,7 +6,7 @@ import Link from "next/link";
 import { company } from "@/data/company";
 import { apiUrl } from "@/lib/site";
 import { Button } from "@/components/ui/Button";
-import { IconCheck } from "@/components/icons/UiIcons";
+import { ContactSuccess } from "@/components/contact/ContactSuccess";
 
 const inputClasses =
   "w-full rounded-xl border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-ink placeholder:text-brand-ink-soft/50 focus-visible:outline-2 focus-visible:outline-brand-accent";
@@ -61,20 +61,7 @@ export function ContactForm() {
   }
 
   if (status === "success") {
-    return (
-      <div className="rounded-3xl border border-brand-border bg-white p-8 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-success/10 text-brand-success">
-          <IconCheck className="h-7 w-7" />
-        </span>
-        <h3 className="mt-4 text-xl font-bold text-brand-ink">Vielen Dank für Ihre Anfrage!</h3>
-        <p className="mt-2 text-brand-ink-soft">
-          Wir haben Ihre Nachricht erhalten und melden uns zeitnah bei Ihnen zurück.
-        </p>
-        <Button className="mt-6" onClick={() => setStatus("idle")} variant="secondary">
-          Weitere Anfrage senden
-        </Button>
-      </div>
-    );
+    return <ContactSuccess onReset={() => setStatus("idle")} />;
   }
 
   return (

@@ -1,14 +1,58 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type PointerEvent } from "react";
 import { IconSnowflake } from "@/components/icons/UiIcons";
 import { winterBreak } from "@/data/winterBreak";
 
 const COPIES = 10;
 
+/** Moves the running CSS animation by hand, so dragging and the ticker never fight each other. */
+function shiftTicker(track: HTMLElement, pixels: number) {
+  const animation = track.getAnimations()[0];
+  const duration = Number(animation?.effect?.getComputedTiming().duration);
+  if (!animation || !duration) return;
+  const next = Number(animation.currentTime ?? 0) - (pixels / (track.scrollWidth / 2)) * duration;
+  animation.currentTime = ((next % duration) + duration) % duration;
+}
+
 /** Home page only: slim ticker with the winter break dates and the emergency number. */
 export function WinterBanner() {
   const [paused, setPaused] = useState(false);
+  const drag = useRef({ x: 0, time: 0, speed: 0, moved: 0, active: false, frame: 0 });
+
+  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
+    cancelAnimationFrame(drag.current.frame);
+    drag.current = { x: event.clientX, time: event.timeStamp, speed: 0, moved: 0, active: true, frame: 0 };
+  }
+
+  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
+    const state = drag.current;
+    if (!state.active) return;
+    const distance = event.clientX - state.x;
+    state.speed = distance / Math.max(event.timeStamp - state.time, 1);
+    state.moved += Math.abs(distance);
+    state.x = event.clientX;
+    state.time = event.timeStamp;
+    // Capture only once it is a real swipe, so a tap on the phone number stays a tap.
+    if (state.moved > 6) event.currentTarget.setPointerCapture(event.pointerId);
+    shiftTicker(event.currentTarget, distance);
+  }
+
+  function onPointerEnd(event: PointerEvent<HTMLDivElement>) {
+    const state = drag.current;
+    if (!state.active) return;
+    state.active = false;
+    const track = event.currentTarget;
+    let last = performance.now();
+    const glide = (now: number) => {
+      const elapsed = now - last;
+      last = now;
+      shiftTicker(track, state.speed * elapsed);
+      state.speed *= Math.exp(-elapsed / 325);
+      if (Math.abs(state.speed) > 0.02) state.frame = requestAnimationFrame(glide);
+    };
+    state.frame = requestAnimationFrame(glide);
+  }
 
   return (
     <aside
@@ -16,7 +60,18 @@ export function WinterBanner() {
       className="winter-banner flex items-center overflow-hidden bg-brand-primary-dark text-white"
     >
       <div className="min-w-0 flex-1 overflow-hidden">
-        <div className="winter-track flex w-max" data-paused={paused}>
+        <div
+          className="winter-track flex w-max touch-pan-y select-none"
+          data-paused={paused}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerEnd}
+          onPointerCancel={onPointerEnd}
+          onDragStart={(event) => event.preventDefault()}
+          onClickCapture={(event) => {
+            if (drag.current.moved > 6) event.preventDefault();
+          }}
+        >
           {/* The first copy is the real one, the others only fill the endless loop. */}
           {Array.from({ length: COPIES }, (_, index) => (
             <p

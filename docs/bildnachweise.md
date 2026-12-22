@@ -42,7 +42,7 @@ Projekte“. Auf der Website weist das Impressum darauf hin.
 
 | Datei | Art |
 |---|---|
-| `home/hero-winter.jpg` | KI-Illustration (Weihnachtsmotiv, nur während der Winterpause) |
+| `home/hero-winterabend.jpg` | KI-Bearbeitung von `home/hero.jpg` (Unsplash-Lizenz): Winterabend, Raffstore und Rollladen ergänzt; nur während der Winterpause |
 | `produkte/raffstore/hero-abendsonne.jpg` | KI-Illustration |
 | `produkte/raffstore/card-wohnhaus.jpg` | KI-Illustration |
 | `produkte/rollladen/hero-abend.jpg` | KI-Illustration |
