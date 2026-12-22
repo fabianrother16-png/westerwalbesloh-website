@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { IconCalendar, IconMail, IconPhone, IconSnowflake } from "@/components/icons/UiIcons";
@@ -78,10 +79,10 @@ export function WinterBreak() {
               {winterBreak.emergencyDisplay}
             </a>
           </InfoItem>
-          <InfoItem icon={<IconMail className="h-6 w-6" />} title="Anfragen jederzeit">
+          <InfoItem icon={<IconMail className="h-6 w-6" />} title="Anfragen über die Website">
             <p>
-              können Sie uns über unser Kontaktformular auf der Website zukommen lassen. Wir kümmern uns
-              schnellstmöglich nach unserer Rückkehr darum.
+              Anfragen können Sie uns jederzeit über unser Kontaktformular auf der Website zukommen lassen. Wir
+              kümmern uns schnellstmöglich nach unserer Rückkehr darum.
             </p>
             <Button href={winterBreak.formHref} variant="secondary" className="mt-4 focus-visible:outline-white">
               Zum Kontaktformular
@@ -106,7 +107,7 @@ export function WinterBreakBar() {
         <p className="flex gap-2.5">
           <IconSnowflake strokeWidth={1.2} className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-soft" />
           <span>
-            <strong>Winterpause bis {winterBreak.lastDay}.</strong> Ab Montag, den 04.01.2027, sind wir wieder für
+            <strong>Winterpause {winterBreak.period}.</strong> Ab Montag, den 04.01.2027, sind wir wieder für
             Sie da.
           </span>
         </p>
@@ -118,6 +119,15 @@ export function WinterBreakBar() {
           >
             {winterBreak.emergencyDisplay}
           </a>
+          <span aria-hidden="true" className="mx-3 text-white/40">
+            |
+          </span>
+          <Link
+            href={winterBreak.formHref}
+            className="inline-block py-1 font-bold underline underline-offset-4 focus-visible:outline-white"
+          >
+            Kontaktformular
+          </Link>
         </p>
       </Container>
     </aside>
