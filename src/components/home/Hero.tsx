@@ -16,13 +16,21 @@ export function Hero() {
   return (
     <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-primary text-white sm:min-h-[calc(100svh-5.5rem)]">
       <Image
-        src="/images/home/hero.jpg"
-        alt="Moderne Terrasse mit großer Markise und senkrechter Seitenbeschattung"
+        src="/images/home/hero-winter.jpg"
+        alt="Verschneites Haus am Abend mit ausgefahrener Markise, Raffstore und Rollläden, davor ein beleuchteter Weihnachtsbaum"
         fill
         loading="eager"
         fetchPriority="high"
         sizes="100vw"
-        className="hero-zoom object-cover"
+        className="hero-winter hero-zoom object-cover object-[60%_center]"
+      />
+      {/* Regular photo: hidden and not loaded until the winter break is over (see globals.css). */}
+      <Image
+        src="/images/home/hero.jpg"
+        alt="Moderne Terrasse mit großer Markise und senkrechter Seitenbeschattung"
+        fill
+        sizes="100vw"
+        className="hero-regular hero-zoom object-cover"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-brand-primary-dark/90 via-brand-primary-dark/55 to-brand-primary-dark/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-primary-dark/80 via-transparent to-transparent" />

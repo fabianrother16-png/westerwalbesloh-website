@@ -1,8 +1,9 @@
 /**
- * Betriebliche Winterpause: Text und Daten für den Laufband oben auf der Startseite.
+ * Betriebliche Winterpause: Daten für das Laufband und das Weihnachtsbild oben auf der Startseite.
  *
- * Das Laufband blendet sich ab `endsAt` im Browser von selbst aus, ohne neuen Upload. Für die nächste Pause Daten und
- * Texte anpassen; zum vollständigen Entfernen <WinterBanner /> in page.tsx und winterBreakScript in layout.tsx löschen.
+ * Beides blendet sich ab `endsAt` im Browser von selbst aus, ohne neuen Upload; danach erscheint wieder das normale
+ * Titelbild. Für die nächste Pause Daten und Texte anpassen. Zum vollständigen Entfernen <WinterBanner /> in page.tsx,
+ * das Bild .hero-winter in Hero.tsx, winterBreakScript in layout.tsx und den CSS-Block in globals.css löschen.
  */
 export const winterBreak = {
   period: "19.12.2026 – 03.01.2027",
