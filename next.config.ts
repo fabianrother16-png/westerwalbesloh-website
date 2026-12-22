@@ -6,6 +6,10 @@ const nextConfig: NextConfig = {
   output: "export",
   reactStrictMode: true,
   poweredByHeader: false,
+  // Nur in der Vercel-Vorschau: Kontaktformular zeigt die Danke-Meldung, ohne etwas zu senden (der Worker nimmt nur Anfragen der Live-Domain an).
+  env: {
+    NEXT_PUBLIC_FORM_PREVIEW: process.env.VERCEL_ENV === "preview" ? "1" : "",
+  },
   images: {
     unoptimized: true,
   },

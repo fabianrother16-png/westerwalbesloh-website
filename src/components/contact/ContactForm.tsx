@@ -38,6 +38,11 @@ export function ContactForm() {
       website: String(formData.get("website") || ""),
     };
 
+    if (process.env.NEXT_PUBLIC_FORM_PREVIEW === "1") {
+      setStatus("success");
+      return;
+    }
+
     try {
       const res = await fetch(`${apiUrl}/contact`, {
         method: "POST",
@@ -53,7 +58,8 @@ export function ContactForm() {
     } catch (error) {
       setStatus("error");
       setErrorMessage(
-        error instanceof Error && error.message
+        // TypeError = keine Verbindung; die Browsermeldung („Failed to fetch“) hilft Besuchern nicht.
+        error instanceof Error && error.message && !(error instanceof TypeError)
           ? error.message
           : `Ihre Anfrage konnte nicht gesendet werden. Bitte rufen Sie uns direkt an: ${company.phoneDisplay}`
       );
