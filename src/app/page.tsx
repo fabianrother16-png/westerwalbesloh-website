@@ -1,3 +1,4 @@
+import { WinterBreak } from "@/components/winter/WinterBreak";
 import { Hero } from "@/components/home/Hero";
 import { Partners } from "@/components/home/Partners";
 import { AboutIntro } from "@/components/home/AboutIntro";
@@ -22,6 +23,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteSchema()} />
+      <WinterBreak />
       <Hero />
       <Partners />
       <AboutIntro />

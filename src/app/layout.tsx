@@ -4,12 +4,14 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { ChatWidget } from "@/components/chat/ChatWidget";
+import { WinterBreakBar } from "@/components/winter/WinterBreak";
 import { Analytics } from "@/components/consent/Analytics";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { localBusinessSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site";
 import { company } from "@/data/company";
+import { winterBreakScript } from "@/data/winterBreak";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -55,7 +57,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de">
+    // The script in <head> sets data-winter-break on <html> before React hydrates.
+    <html lang="de" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: winterBreakScript }} />
+      </head>
       <body className="flex min-h-screen flex-col pb-16 antialiased sm:pb-0">
         <noscript>
           <style>{`.reveal { opacity: 1 !important; transform: none !important; }`}</style>
@@ -68,6 +74,7 @@ export default function RootLayout({
           Zum Inhalt springen
         </a>
         <Header />
+        <WinterBreakBar />
         <main id="main-content" className="flex-1">
           {children}
         </main>
