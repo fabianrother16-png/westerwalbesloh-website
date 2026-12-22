@@ -4,7 +4,6 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileStickyBar } from "@/components/layout/MobileStickyBar";
 import { ChatWidget } from "@/components/chat/ChatWidget";
-import { WinterBreakBar } from "@/components/winter/WinterBreak";
 import { Analytics } from "@/components/consent/Analytics";
 import { CookieBanner } from "@/components/consent/CookieBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -74,7 +73,6 @@ export default function RootLayout({
           Zum Inhalt springen
         </a>
         <Header />
-        <WinterBreakBar />
         <main id="main-content" className="flex-1">
           {children}
         </main>

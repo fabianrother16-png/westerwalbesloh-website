@@ -292,15 +292,6 @@ export function IconGarage(props: IconProps) {
   );
 }
 
-export function IconCalendar(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <rect x="4" y="5.5" width="16" height="14.5" rx="2" />
-      <path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" />
-    </BaseIcon>
-  );
-}
-
 export function IconSnowflake(props: IconProps) {
   const arm = "M12 12V2.5M12 6.5 9.5 4M12 6.5 14.5 4M12 9.5 10 7.5M12 9.5l2-2";
   return (

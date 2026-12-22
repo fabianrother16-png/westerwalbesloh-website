@@ -48,7 +48,7 @@ export default function KontaktPage() {
         imageUnoptimized
       />
       <Section background="surface">
-        <div id="formular" className="grid scroll-mt-28 gap-10 lg:grid-cols-[1fr_0.7fr]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_0.7fr]">
           <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-3xl bg-brand-sand" />}>
             <ContactForm />
           </Suspense>
