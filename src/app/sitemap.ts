@@ -50,6 +50,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     { url: `${siteUrl}/impressum`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     { url: `${siteUrl}/datenschutz`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
+    // SEO-Runde 23.12.2026: Fakten-Seite für KI-Dienste und Seitenübersicht, nicht sichtbar verlinkt
+    { url: `${siteUrl}/auf-einen-blick`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${siteUrl}/seitenuebersicht`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
   ];
 
   const productRoutes: MetadataRoute.Sitemap = products.map((product) => ({
