@@ -62,9 +62,11 @@ export default function DatenschutzPage() {
               gewünschtes Produkt sowie Ihre Nachricht) zum Zwecke der Bearbeitung Ihrer Anfrage
               und für den Fall von Anschlussfragen bei uns gespeichert und verarbeitet (Art. 6
               Abs. 1 lit. b DSGVO). Die Formulardaten werden dabei über einen Weiterleitungsdienst
-              von Cloudflare, Inc. (Cloudflare Workers) an den E-Mail-Dienstleister Resend übergeben, der
-              die E-Mail an uns zustellt; die Inhalte werden dabei ausschließlich zur Zustellung der E-Mail an uns
-              verarbeitet. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter. Die Daten aus
+              von Cloudflare, Inc. (Cloudflare Workers) an den E-Mail-Dienstleister Resend, Inc., 2261 Market Street #5039, San Francisco, CA 94114, USA,
+              übergeben, der die E-Mail an uns zustellt; die Inhalte werden dabei ausschließlich zur Zustellung der E-Mail an uns
+              verarbeitet. Resend speichert die Daten in den USA. Resend nimmt am EU-US Data Privacy
+              Framework teil, für das die EU-Kommission ein angemessenes Datenschutzniveau festgestellt
+              hat; zusätzlich gelten die EU-Standardvertragsklauseln. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter. Die Daten aus
               dem Kontaktformular verbleiben bei uns, bis Sie uns zur Löschung auffordern, Ihre
               Einwilligung widerrufen oder der Zweck für die Datenspeicherung entfällt (z. B. nach
               abgeschlossener Bearbeitung Ihrer Anfrage). Zwingende gesetzliche Aufbewahrungsfristen
@@ -86,12 +88,17 @@ export default function DatenschutzPage() {
               Inc. (Cloudflare Workers) zur Erzeugung einer Antwort an die Anthropic PBC (USA) als externen KI-Dienstleister übermittelt und dort verarbeitet. Dabei kann
               es zu einer Datenübermittlung in ein Drittland (USA) kommen; Anthropic verpflichtet
               sich vertraglich zur Einhaltung eines angemessenen Datenschutzniveaus (u. a. mittels
-              EU-Standardvertragsklauseln). Die Nutzung des Chats ist freiwillig und erfolgt auf
-              Grundlage Ihrer Einwilligung bzw. unseres berechtigten Interesses an einer
-              modernen, hilfreichen Kundenberatung (Art. 6 Abs. 1 lit. a bzw. lit. f DSGVO). Bitte
-              geben Sie im Chat keine besonders sensiblen personenbezogenen Daten ein. Der
-              Chatverlauf wird nicht dauerhaft mit Ihrer Person verknüpft gespeichert; er dient
-              ausschließlich der Beantwortung Ihrer Anfrage während der laufenden Sitzung.
+              EU-Standardvertragsklauseln). Die Nutzung des Chats ist freiwillig. Rechtsgrundlage ist
+              unser berechtigtes Interesse an einer schnellen und hilfreichen Beratung zu unseren
+              Produkten (Art. 6 Abs. 1 lit. f DSGVO); geht es um eine konkrete Anfrage oder ein
+              Angebot, ist Rechtsgrundlage Art. 6 Abs. 1 lit. b DSGVO. Bitte
+              geben Sie im Chat keine besonders sensiblen personenbezogenen Daten ein. Damit der
+              Assistent den Zusammenhang versteht, wird bei jeder Frage der bisherige Chatverlauf der
+              laufenden Sitzung mitgesendet. Wir selbst speichern den Chat nicht; nach dem Schließen
+              oder Neuladen der Seite ist er gelöscht. Anthropic löscht Eingaben und Antworten
+              automatisch innerhalb von 30 Tagen, es sei denn, eine längere Speicherung ist
+              gesetzlich vorgeschrieben oder zur Durchsetzung der Nutzungsrichtlinien von Anthropic
+              nötig.
             </p>
             <p>
               Ist der KI-Dienst nicht aktiviert oder nicht erreichbar, beantwortet der Assistent Ihre
