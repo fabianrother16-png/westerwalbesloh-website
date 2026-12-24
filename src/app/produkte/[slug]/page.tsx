@@ -21,6 +21,7 @@ import { breadcrumbSchema, faqSchema, productSchema } from "@/lib/schema";
 import { buildMetadata } from "@/lib/metadata";
 import { getProductBySlug, products } from "@/data/products";
 import { company } from "@/data/company";
+import { areaOfProduct } from "@/data/catalog";
 
 export function generateStaticParams() {
   return products.map((product) => ({ slug: product.slug }));
@@ -50,7 +51,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product) notFound();
 
   const contactHref = `/kontakt?produkt=${encodeURIComponent(product.formLabel)}`;
-  const otherProducts = products.filter((item) => item.slug !== product.slug).slice(0, 3);
+  const area = areaOfProduct(product.slug);
+  // Related products: the same area first (e.g. Markisen -> Sonnenschirme), then the rest.
+  const otherProducts = products
+    .filter((item) => item.slug !== product.slug)
+    .sort((a, b) => Number(area?.slugs.includes(b.slug)) - Number(area?.slugs.includes(a.slug)))
+    .slice(0, 3);
   const flip = (bg: "sand" | "surface") => (bg === "sand" ? "surface" : "sand");
   const manufacturersBg = product.sections.length % 2 === 0 ? "sand" : "surface";
   const photosBg = flip(manufacturersBg);
@@ -78,7 +84,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       />
 
       <PageHero
-        eyebrow="Produkte"
+        eyebrow={area ? `${area.number} · ${area.title}` : "Produkte"}
+        eyebrowHref={area ? `/produkte#${area.id}` : "/produkte"}
         title={product.name}
         description={product.tagline}
         image={product.heroImage.src}

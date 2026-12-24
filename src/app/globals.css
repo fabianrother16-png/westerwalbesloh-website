@@ -271,3 +271,124 @@ html:not([data-winter-break="over"]) :is(.hero-regular, .winter-off) {
     display: none;
   }
 }
+
+/* ------------------------------------------------------------------
+ * Neugestaltung 24.12.2026: Lamellen als Leitmotiv, feine Linien,
+ * ruhige Bewegung. Farben bleiben die Markenfarben aus @theme.
+ * ------------------------------------------------------------------ */
+
+/* Thin underline that grows under menu links. */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.15rem;
+  height: 1.5px;
+  background: var(--color-brand-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link:hover::after,
+.group:hover > .nav-link::after,
+.group:focus-within > .nav-link::after {
+  transform: scaleX(1);
+}
+
+/* Horizontal slats, like a closed raffstore, as a quiet surface texture. */
+.slats {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.06) 0,
+    rgb(255 255 255 / 0.06) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+.slats-dark {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(23 36 44 / 0.06) 0,
+    rgb(23 36 44 / 0.06) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Hairline grid for technical sections. */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hero photo opens like a raffstore: the slats turn away one after another. */
+.slat-reveal {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.slat-reveal > span {
+  flex: 1;
+  background: var(--color-brand-ink);
+  transform-origin: top;
+  animation: slat-open 1.1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes slat-open {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slat-reveal {
+    display: none;
+  }
+}
+
+.menu-sheet {
+  animation: word-rise 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-sheet {
+    animation: none;
+  }
+}
+
+/* Live status dot (e.g. "Heute erreichbar"). */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pulse-dot::after {
+    animation: none;
+  }
+}

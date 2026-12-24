@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/layout/PageHero";
-import { ProductGrid } from "@/components/home/ProductGrid";
+import { ProductAreasDetail } from "@/components/home/ProductAreas";
+import { productAreas } from "@/data/catalog";
+import Link from "next/link";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
@@ -31,16 +33,32 @@ export default function ProdukteOverviewPage() {
       />
       <PageHero
         eyebrow="Sonnenschutz aus einer Hand"
-        title="Unsere Produkte"
-        description="Von Markisen und Sonnenschirmen über maßgefertigten Insektenschutz bis zu intelligenten Steuerungen: Qualitätsprodukte namhafter Hersteller, individuell geplant und fachgerecht montiert."
+        title="Produkte nach Bereichen"
+        description="Am Fenster, auf der Terrasse, im Raum und für die Steuerung: Qualitätsprodukte namhafter Hersteller, individuell geplant und fachgerecht montiert."
         image="/images/produkte/overview-raffstore.jpg"
         imageAlt="Raffstore vor einem großen Fenster in einer dunklen Holzfassade"
       >
-        <Button href="/kontakt" size="lg">
-          Kostenlose Beratung anfragen
-        </Button>
+        <div className="flex flex-col gap-6">
+          <nav aria-label="Bereiche" className="flex flex-wrap gap-2">
+            {productAreas.map((area) => (
+              <Link
+                key={area.id}
+                href={`#${area.id}`}
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white hover:text-brand-ink"
+              >
+                <span className="mr-1.5 font-mono text-brand-accent-soft">{area.number}</span>
+                {area.title}
+              </Link>
+            ))}
+          </nav>
+          <div>
+            <Button href="/kontakt" size="lg">
+              Kostenlose Beratung anfragen
+            </Button>
+          </div>
+        </div>
       </PageHero>
-      <ProductGrid finderHref="/#finder" />
+      <ProductAreasDetail />
       <Section id="vergleich" background="surface" className="scroll-mt-24">
         <SectionHeading
           eyebrow="Produktvergleich"

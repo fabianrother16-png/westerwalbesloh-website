@@ -28,8 +28,8 @@ export default function LeistungenOverviewPage() {
       />
       <PageHero
         eyebrow="Leistungen"
-        title="Leistungen & Ablauf"
-        description="Ehrliches Handwerk, transparente Beratung und langlebige Technik aus einer Hand – von der ersten Beratung bis zur Wartung gewerblicher Anlagen."
+        title="Service für Zuhause und Gewerbe"
+        description="Ehrliches Handwerk, transparente Beratung und langlebige Technik aus einer Hand, von der ersten Beratung bis zur Wartung gewerblicher Anlagen."
         image="/images/leistungen/overview-raffstore.jpg"
         imageAlt="Modernes Wohnhaus mit dunklen Raffstores über Eck an der Terrasse"
       >

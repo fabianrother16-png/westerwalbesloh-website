@@ -293,18 +293,8 @@ function ChecklistBlock({ section }: { section: Extract<ContentSection, { type: 
   );
 }
 
-/** Anchor id for a content section, derived from its short navigation label. */
-export function sectionId(section: ContentSection) {
-  const label = section.navLabel ?? section.eyebrow ?? section.title;
-  return label
-    .toLowerCase()
-    .replace(/ä/g, "ae")
-    .replace(/ö/g, "oe")
-    .replace(/ü/g, "ue")
-    .replace(/ß/g, "ss")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-}
+import { sectionId } from "./sectionId";
+export { sectionId };
 
 /** Scroll offset so anchored sections are not hidden behind the sticky header (and section nav from md on). */
 export const anchorOffset = "scroll-mt-20 md:scroll-mt-40";

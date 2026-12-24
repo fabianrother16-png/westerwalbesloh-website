@@ -15,7 +15,7 @@ export function CtaBanner() {
 
   return (
     <section className="px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal className="group relative mx-auto max-w-(--container-content) overflow-hidden rounded-[2rem] bg-brand-primary-dark text-white shadow-2xl shadow-brand-primary-dark/25">
+      <Reveal className="group relative mx-auto max-w-(--container-content) overflow-hidden rounded-[2rem] bg-brand-ink text-white shadow-2xl shadow-brand-ink/25">
         <Image
           src="/images/kontakt/terrasse.jpg"
           alt=""
@@ -24,14 +24,14 @@ export function CtaBanner() {
           className="object-cover object-[70%_center] transition-transform duration-[1500ms] ease-out group-hover:scale-105"
         />
         {/* Solid tint on small screens, where the text covers the whole photo; a left-to-right fade on desktop. */}
-        <div className="absolute inset-0 bg-brand-primary-dark/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-brand-primary-dark lg:via-brand-primary-dark/80 lg:to-brand-primary-dark/0" />
+        <div className="absolute inset-0 bg-brand-ink/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-brand-ink lg:via-brand-ink/80 lg:to-brand-ink/0" />
 
         <div className="relative flex flex-col gap-10 px-6 py-12 sm:px-12 sm:py-16 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-20">
           <div className="max-w-xl">
             <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">
               Kostenlos &amp; unverbindlich
             </p>
-            <h2 className="mt-3 text-3xl font-bold sm:text-4xl">Bereit für Ihr Projekt?</h2>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">Bereit für Ihr Projekt?</h2>
             <p className="mt-4 text-lg leading-relaxed text-white/80">
               Vereinbaren Sie ein unverbindliches Beratungsgespräch – wir melden uns kurzfristig bei
               Ihnen.

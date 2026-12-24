@@ -4,11 +4,10 @@ import { Logo } from "@/components/brand/Logo";
 import { ConsentSettingsButton } from "@/components/consent/ConsentSettingsButton";
 import { IconMail, IconMapPin, IconPhone, IconStar } from "@/components/icons/UiIcons";
 import { company } from "@/data/company";
-import { products } from "@/data/products";
-import { services } from "@/data/services";
+import { productAreas, productBySlug, productLabel, serviceGroups, serviceBySlug } from "@/data/catalog";
 
-const headingClass = "text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent";
-const linkClass = "text-brand-ink-soft transition-colors hover:text-brand-primary";
+const headingClass = "text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-ink-soft";
+const linkClass = "text-brand-ink transition-colors hover:text-brand-accent";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -66,25 +65,43 @@ export function Footer() {
           <div className="grid gap-10 sm:grid-cols-3">
             <div>
               <p className={headingClass}>Produkte</p>
-              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-                {products.map((product) => (
-                  <li key={product.slug}>
-                    <Link href={`/produkte/${product.slug}`} className={linkClass}>
-                      {product.name}
+              <ul className="mt-4 flex flex-col gap-4 text-sm">
+                {productAreas.map((area) => (
+                  <li key={area.id}>
+                    <Link href={`/produkte#${area.id}`} className="text-xs font-semibold text-brand-accent hover:underline">
+                      <span className="font-mono">{area.number}</span> {area.title}
                     </Link>
+                    <ul className="mt-1.5 flex flex-col gap-1.5">
+                      {area.slugs.map((slug) => (
+                        <li key={slug}>
+                          <Link href={`/produkte/${slug}`} className={linkClass}>
+                            {productLabel(productBySlug(slug))}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
             </div>
 
             <div>
-              <p className={headingClass}>Leistungen</p>
-              <ul className="mt-4 flex flex-col gap-2.5 text-sm">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link href={`/leistungen/${service.slug}`} className={linkClass}>
-                      {service.name}
+              <p className={headingClass}>Service</p>
+              <ul className="mt-4 flex flex-col gap-4 text-sm">
+                {serviceGroups.map((group) => (
+                  <li key={group.id}>
+                    <Link href={`/leistungen#${group.id}`} className="text-xs font-semibold text-brand-accent hover:underline">
+                      {group.title}
                     </Link>
+                    <ul className="mt-1.5 flex flex-col gap-1.5">
+                      {group.slugs.map((slug) => (
+                        <li key={slug}>
+                          <Link href={`/leistungen/${slug}`} className={linkClass}>
+                            {serviceBySlug(slug).name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </li>
                 ))}
               </ul>
@@ -146,22 +163,12 @@ export function Footer() {
       </div>
 
       {/* Extra bottom padding keeps the legal links clear of the floating chat button (and on phones of the sticky call/offer bar). */}
-      <div className="bg-brand-primary-dark text-white/70">
+      <div className="bg-brand-ink text-white/70">
         <div className="mx-auto flex max-w-(--container-content) flex-col gap-3 px-5 pt-6 pb-44 text-xs sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:pb-28">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-5">
             <p>
               © {year} {company.legalName}. Alle Rechte vorbehalten.
             </p>
-            <a
-              href="https://marketing-rother.de"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-2 hover:text-white"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/partner/rother-marketing.png" alt="" width={22} height={15} className="h-[15px] w-auto opacity-80" />
-              Website von Rother Marketing GbR
-            </a>
           </div>
           <div className="flex gap-5">
             <Link href="/impressum" className="hover:text-white">

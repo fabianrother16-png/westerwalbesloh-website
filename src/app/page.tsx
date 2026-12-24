@@ -1,24 +1,24 @@
 import { WinterBanner } from "@/components/winter/WinterBanner";
 import { Hero } from "@/components/home/Hero";
 import { Partners } from "@/components/home/Partners";
-import { AboutIntro } from "@/components/home/AboutIntro";
-import { ProductGrid } from "@/components/home/ProductGrid";
+import { ProductAreasBento } from "@/components/home/ProductAreas";
 import { ShowroomSection } from "@/components/home/ShowroomSection";
-import { KnowledgeSection } from "@/components/home/KnowledgeSection";
-import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { ServicePaths } from "@/components/home/ServicePaths";
 import { FinderSection } from "@/components/home/FinderSection";
 import { ProcessSteps } from "@/components/home/ProcessSteps";
-import { WhyUs } from "@/components/home/WhyUs";
-import { Comparison } from "@/components/home/Comparison";
+import { AboutIntro } from "@/components/home/AboutIntro";
 import { InsightsGallery } from "@/components/home/InsightsGallery";
-import { InstagramReels } from "@/components/home/InstagramReels";
 import { Testimonials } from "@/components/home/Testimonials";
+import { InstagramReels } from "@/components/home/InstagramReels";
 import { ServiceArea } from "@/components/home/ServiceArea";
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { websiteSchema } from "@/lib/schema";
 
-// Backgrounds alternate sand/surface; the dark showroom breaks the rhythm on purpose.
+/*
+ * Neugestaltung 24.12.2026: Einstieg über vier Wege (Fenster, Terrasse, Raum, Reparatur), dann Produkte nach
+ * Bereichen, Ausprobieren, Neu oder Reparatur (plus Gewerbe), Finder, Ablauf, Familienbetrieb, Belege, Kontakt.
+ */
 export default function HomePage() {
   return (
     <>
@@ -26,19 +26,16 @@ export default function HomePage() {
       <WinterBanner />
       <Hero />
       <Partners />
-      <AboutIntro />
-      <ProductGrid background="surface" />
+      <ProductAreasBento />
       <ShowroomSection />
-      <KnowledgeSection />
+      <ServicePaths />
       <FinderSection />
       <ProcessSteps />
-      <ServicesOverview background="surface" />
-      <Comparison />
-      <WhyUs />
-      <InstagramReels />
+      <AboutIntro />
       <InsightsGallery />
-      <ServiceArea />
       <Testimonials />
+      <InstagramReels />
+      <ServiceArea />
       <CtaBanner />
     </>
   );

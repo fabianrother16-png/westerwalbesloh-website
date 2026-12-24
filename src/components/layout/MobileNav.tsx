@@ -6,16 +6,10 @@ import Link from "next/link";
 import { IconClose, IconMenu, IconPhone } from "@/components/icons/UiIcons";
 import { Button } from "@/components/ui/Button";
 import { company } from "@/data/company";
+import { mobileBusinessLinks, mobileGroups, mobileServiceLinks } from "@/lib/navigation";
 
-type NavLink = { href: string; label: string };
 
-export function MobileNav({
-  productLinks,
-  serviceLinks,
-}: {
-  productLinks: NavLink[];
-  serviceLinks: NavLink[];
-}) {
+export function MobileNav() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -42,118 +36,106 @@ export function MobileNav({
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
+  const close = () => setOpen(false);
+  const itemClass = "flex items-center justify-between py-2.5 text-[0.95rem] text-brand-ink-soft active:text-brand-accent";
+  const headClass = "text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-ink-soft";
+
   return (
     <div className="lg:hidden">
       <button
         onClick={() => setOpen(true)}
         aria-label="Menü öffnen"
         aria-expanded={open}
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-border text-brand-ink"
+        className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-border bg-white text-brand-ink"
       >
         <IconMenu className="h-5 w-5" />
       </button>
 
       {mounted && open && createPortal(
-        <div className="fixed inset-0 z-50 flex flex-col bg-white">
+        <div className="menu-sheet fixed inset-0 z-50 flex flex-col bg-white">
           <div className="flex h-18 shrink-0 items-center justify-between border-b border-brand-border px-5">
-            <span className="text-sm font-semibold uppercase tracking-wide text-brand-ink-soft">
-              Menü
-            </span>
+            <span className={headClass}>Menü</span>
             <button
-              onClick={() => setOpen(false)}
+              onClick={close}
               aria-label="Menü schließen"
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-border"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-border"
             >
               <IconClose className="h-5 w-5" />
             </button>
           </div>
 
-          <div className="flex flex-1 flex-col overflow-y-auto px-5 py-6">
-            <nav className="flex flex-col gap-1 text-base">
-              <Link
-                href="/"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 font-medium text-brand-ink hover:bg-brand-sand"
-              >
-                Startseite
+          <div className="flex flex-1 flex-col overflow-y-auto px-5 pt-5 pb-8">
+            <nav className="flex flex-col" aria-label="Hauptmenü">
+              <Link href="/produkte" onClick={close} className="flex items-baseline justify-between text-2xl font-bold tracking-tight text-brand-ink">
+                Produkte <span className="text-sm font-medium text-brand-accent">Alle ansehen</span>
               </Link>
-              <Link
-                href="/ueber-uns"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 font-medium text-brand-ink hover:bg-brand-sand"
-              >
-                Über uns
-              </Link>
+              <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-4 border-b border-brand-border pb-6">
+                {mobileGroups.map((group, index) => (
+                  <div key={group.title}>
+                    <Link href={group.href} onClick={close} className={headClass}>
+                      <span className="mr-1.5 font-mono text-brand-accent">0{index + 1}</span>
+                      {group.title}
+                    </Link>
+                    <ul className="mt-1">
+                      {group.links.map((link) => (
+                        <li key={link.href}>
+                          <Link href={link.href} onClick={close} className={itemClass}>
+                            {link.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
 
-              <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-brand-ink-soft">
-                Produkte
-              </p>
-              <Link
-                href="/produkte"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 font-medium text-brand-primary hover:bg-brand-sand"
-              >
-                Alle Produkte im Überblick
-              </Link>
-              {productLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-brand-ink-soft hover:bg-brand-sand hover:text-brand-primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
+              <div className="grid grid-cols-2 gap-x-5 border-b border-brand-border py-6">
+                <div>
+                  <Link href="/leistungen" onClick={close} className="text-lg font-bold text-brand-ink">Service</Link>
+                  <ul className="mt-1">
+                    {mobileServiceLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} onClick={close} className={itemClass}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <Link href="/leistungen#gewerbe" onClick={close} className="text-lg font-bold text-brand-ink">Gewerbe</Link>
+                  <ul className="mt-1">
+                    {mobileBusinessLinks.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} onClick={close} className={itemClass}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-              <p className="mt-4 px-3 text-xs font-semibold uppercase tracking-wider text-brand-ink-soft">
-                Leistungen
-              </p>
-              <Link
-                href="/leistungen"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 font-medium text-brand-primary hover:bg-brand-sand"
-              >
-                Alle Leistungen im Überblick
-              </Link>
-              {serviceLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-3 py-2.5 text-brand-ink-soft hover:bg-brand-sand hover:text-brand-primary"
-                >
-                  {link.label}
-                </Link>
-              ))}
-
-              <Link
-                href="/ratgeber"
-                onClick={() => setOpen(false)}
-                className="mt-4 rounded-xl px-3 py-3 font-medium text-brand-ink hover:bg-brand-sand"
-              >
-                Ratgeber & Sonnenstand-Rechner
-              </Link>
-              <Link
-                href="/kontakt"
-                onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 font-medium text-brand-ink hover:bg-brand-sand"
-              >
-                Kontakt
-              </Link>
+              <div className="flex flex-col divide-y divide-brand-border">
+                {[
+                  { href: "/ratgeber", label: "Ratgeber & Sonnenstand-Rechner" },
+                  { href: "/ueber-uns", label: "Über uns" },
+                  { href: "/kontakt", label: "Kontakt" },
+                ].map((link) => (
+                  <Link key={link.href} href={link.href} onClick={close} className="py-4 text-lg font-bold text-brand-ink">
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             </nav>
 
-            <div className="mt-8 flex flex-col gap-3 border-t border-brand-border pt-6">
+            <div className="mt-auto flex flex-col gap-3 pt-8">
+              <Button href="/kontakt" onClick={close} size="lg">
+                Kostenlose Beratung anfragen
+              </Button>
               <a
                 href={company.phoneHref}
-                className="flex items-center gap-2 text-sm font-semibold text-brand-ink"
+                className="flex items-center justify-center gap-2 rounded-full border border-brand-border py-3.5 text-base font-semibold text-brand-ink"
               >
                 <IconPhone className="h-4 w-4 text-brand-accent" />
                 {company.phoneDisplay}
               </a>
-              <Button href="/kontakt" onClick={() => setOpen(false)}>
-                Kostenloses Angebot anfordern
-              </Button>
             </div>
           </div>
         </div>,

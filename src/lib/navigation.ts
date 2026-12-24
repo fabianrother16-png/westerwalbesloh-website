@@ -1,0 +1,91 @@
+import { productAreas, productBySlug, productLabel, productTypes, serviceBySlug } from "@/data/catalog";
+import type { MenuColumn } from "@/components/layout/MegaMenu";
+
+/** Produkte: vier Bereiche nach dem Ort am Haus, jedes Produkt mit seinen Arten als Unterpunkte. */
+export const productColumns: MenuColumn[] = productAreas.map((area) => ({
+  number: area.number,
+  title: area.title,
+  href: `/produkte#${area.id}`,
+  links: area.slugs.map((slug) => {
+    const product = productBySlug(slug);
+    return {
+      href: `/produkte/${slug}`,
+      label: productLabel(product),
+      types: productTypes(product, 4),
+    };
+  }),
+}));
+
+/** Service für Privatkunden: neu planen oder reparieren. */
+export const serviceColumns: MenuColumn[] = [
+  {
+    title: "Neue Anlage",
+    links: [
+      {
+        href: "/leistungen/beratung-aufmass-montage",
+        label: "Beratung, Aufmaß & Montage",
+        description: serviceBySlug("beratung-aufmass-montage").shortDescription,
+      },
+      { href: "/ratgeber", label: "Ratgeber & Sonnenstand-Rechner", description: "Welcher Schutz für welche Himmelsrichtung?" },
+    ],
+  },
+  {
+    title: "Bestehende Anlage",
+    links: [
+      {
+        href: "/leistungen/reparatur-modernisierung",
+        label: "Reparatur & Modernisierung",
+        description: serviceBySlug("reparatur-modernisierung").shortDescription,
+      },
+      {
+        href: "/produkte/steuerung-antriebe",
+        label: "Motor & Funk nachrüsten",
+        description: "Aus Gurt oder Kurbel wird ein Tastendruck.",
+      },
+    ],
+  },
+];
+
+/** Gewerbe und öffentliche Träger bekommen einen eigenen Menüpunkt. */
+export const businessColumns: MenuColumn[] = [
+  {
+    title: "Planen & bauen",
+    links: [
+      {
+        href: "/leistungen/objektbau-projekte",
+        label: "Objektbau & Projekte",
+        description: serviceBySlug("objektbau-projekte").shortDescription,
+      },
+    ],
+  },
+  {
+    title: "Betreiben",
+    links: [
+      {
+        href: "/leistungen/wartung",
+        label: "Wartung & Prüfung",
+        description: serviceBySlug("wartung").shortDescription,
+      },
+    ],
+  },
+];
+
+export type MobileGroup = { title: string; href: string; links: { href: string; label: string }[] };
+
+export const mobileGroups: MobileGroup[] = [
+  ...productAreas.map((area) => ({
+    title: area.title,
+    href: `/produkte#${area.id}`,
+    links: area.slugs.map((slug) => ({ href: `/produkte/${slug}`, label: productLabel(productBySlug(slug)) })),
+  })),
+];
+
+export const mobileServiceLinks = [
+  { href: "/leistungen/beratung-aufmass-montage", label: "Beratung, Aufmaß & Montage" },
+  { href: "/leistungen/reparatur-modernisierung", label: "Reparatur & Modernisierung" },
+];
+
+export const mobileBusinessLinks = [
+  { href: "/leistungen/objektbau-projekte", label: "Objektbau & Projekte" },
+  { href: "/leistungen/wartung", label: "Wartung & Prüfung" },
+];
