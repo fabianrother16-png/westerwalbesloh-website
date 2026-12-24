@@ -6,7 +6,7 @@ import { IconMail, IconMapPin, IconPhone, IconStar } from "@/components/icons/Ui
 import { company } from "@/data/company";
 import { productAreas, productBySlug, productLabel, serviceGroups, serviceBySlug } from "@/data/catalog";
 
-const headingClass = "text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-ink-soft";
+const headingClass = "text-sm font-semibold uppercase tracking-[0.1em] text-brand-ink-soft";
 const linkClass = "text-brand-ink transition-colors hover:text-brand-accent";
 
 export function Footer() {

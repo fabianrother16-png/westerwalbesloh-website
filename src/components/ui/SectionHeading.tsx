@@ -15,7 +15,7 @@ export function SectionHeading({
     <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
       {eyebrow && (
         <p
-          className={`mb-3 flex items-center gap-2 text-[0.72rem] font-semibold uppercase tracking-[0.18em] ${align === "center" ? "justify-center" : ""} ${
+          className={`mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.12em] ${align === "center" ? "justify-center" : ""} ${
             light ? "text-brand-accent-soft" : "text-brand-accent"
           }`}
         >

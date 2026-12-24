@@ -24,8 +24,8 @@ export const products: Product[] = [
       "Raffstore verbinden moderne Optik mit effektivem Sonnen- und Hitzeschutz. Durch flexibel verstellbare Lamellen lässt sich das Tageslicht nach Bedarf lenken – hell, blendfrei oder komplett geschützt.",
       "Sie eignen sich besonders für große Fensterflächen, moderne Wohnarchitektur und alle, die Wert auf Komfort, Funktion und Energieeffizienz legen. Wir planen, liefern und montieren Ihre Raffstoreanlage in Gütersloh und ganz OWL – mit eigenem Montageteam.",
     ],
-    heroImage: img("raffstore", "hero-abendsonne.jpg", "Modernes Wohnhaus mit Raffstores im Abendlicht, davor ein Tablet mit Steuerungs-App"),
-    cardImage: img("raffstore", "card-wohnhaus.jpg", "Modernes Wohnhaus mit außenliegenden Raffstores vor großen Fensterfronten"),
+    heroImage: img("raffstore", "projekt-holzfassade.jpg", "Raffstore mit dunklen Lamellen an einer Holzfassade, montiert von Westerwalbesloh"),
+    cardImage: img("raffstore", "projekt-erker.jpg", "Raffstores rund um einen Erker an einem Klinkerhaus"),
     benefitsTitle: "Warum Raffstore?",
     benefits: [
       { title: "Flexible Lichtsteuerung", text: "Die Lamellen lassen sich stufenlos einstellen – für perfektes Licht den ganzen Tag." },
@@ -231,7 +231,7 @@ export const products: Product[] = [
       "Rollläden sind der vielseitige Klassiker für umfassenden Schutz rund ums Haus. Sie bieten weit mehr als nur Verdunkelung: Sie sorgen für effektiven Wärme- und Schallschutz, wahren Ihre Privatsphäre und erhöhen die Sicherheit an Fenstern und Türen.",
       "Ob im Neubau oder bei der Modernisierung – Rollläden sind die robuste Lösung für alle, die Wert auf Energieeffizienz und ungestörten Wohnkomfort legen.",
     ],
-    heroImage: img("rollladen", "hero-abend.jpg", "Modernes Haus in der Abenddämmerung mit halb geschlossenem Rollladen, gesteuert per Smartphone"),
+    heroImage: { src: "/images/produkte/rollladen/varianten/bauarten-haus.jpg", alt: "Modernes Haus mit dunklen Rollläden vor großen Fenstern" },
     cardImage: img("rollladen", "card-terrasse.jpg", "Graue Rollläden an einem modernen Haus mit Holzterrasse"),
     benefitsTitle: "Warum Rollladen?",
     benefits: [
@@ -403,8 +403,8 @@ export const products: Product[] = [
       "Markisen verbinden Komfort, Design und wirksamen Sonnenschutz. Ob große Terrasse, kleiner Balkon oder Fensterfront – wir bieten hochwertige Markisenlösungen, die genau zu Ihrem Zuhause passen.",
       "Mit vielen Ausstattungs- und Designoptionen, langlebigen Materialien und moderner Steuerung schaffen wir für Sie einen Platz zum Wohlfühlen.",
     ],
-    heroImage: img("markisen", "hero-pool-terrasse.jpg", "Ausgefahrene Gelenkarmmarkise über einer Terrasse mit Pool"),
-    cardImage: img("markisen", "card-garten-lounge.jpg", "Helle Markise spendet Schatten über einer Lounge-Ecke im Garten"),
+    heroImage: img("markisen", "vollkassette.jpg", "Ausgefahrene Vollkassetten-Markise an einem Haus mit Holzfassade"),
+    cardImage: img("markisen", "projekt-terrasse-grau.jpg", "Graue Gelenkarmmarkise über einer Terrasse, montiert von Westerwalbesloh"),
     benefitsTitle: "Warum Markisen?",
     benefits: [
       { title: "Angenehmer Schatten & Raumklima", text: "Schützt zuverlässig vor Sonne und Hitze – nicht nur auf der Terrasse, sondern verhindert auch das Aufheizen der dahinterliegenden Wohnräume." },
@@ -637,8 +637,8 @@ export const products: Product[] = [
       "Ein guter Insektenschutz sorgt für ungestörtes Lüften und schützt zuverlässig vor Fliegen, Mücken, Wespen und anderen unerwünschten Gästen.",
       "Unsere hochwertigen Systeme von WAREMA und KADECO bieten passgenauen Schutz für nahezu jede Einbausituation – dezent, langlebig und komfortabel bedienbar. Perfekt für Privathaushalte, Büros, Praxen und öffentliche Einrichtungen.",
     ],
-    heroImage: img("insektentschutz", "hero-kueche-schiebeanlage.jpg", "Helle Küche mit Insektenschutz-Schiebeanlage vor der Terrassentür"),
-    cardImage: img("insektentschutz", "card-terrassentuer.jpg", "Terrassentür mit Insektenschutz-Schiebeanlage an einem modernen Haus"),
+    heroImage: img("insektentschutz", "card-terrassentuer.jpg", "Terrassentür mit Insektenschutz-Schiebeanlage an einem modernen Haus"),
+    cardImage: img("insektentschutz", "schiebeanlage.jpg", "Insektenschutz-Schiebeanlage vor einer großen Terrassentür"),
     benefitsTitle: "Warum Insektenschutz?",
     benefits: [
       { title: "Perfekter Schutz ohne Chemie", text: "Halten Sie Plagegeister effektiv fern – ganz ohne chemische Sprays oder Stromfallen." },
@@ -788,7 +788,7 @@ export const products: Product[] = [
       "Mit vielfältigen Stoffen, Farben und Systemen finden wir für jeden Raum die passende Lösung – vom Wohnzimmer bis zum Büro.",
     ],
     heroImage: img("sonnenschutz", "hero-wohnzimmer-plissee.jpg", "Wohnzimmer mit gemusterten Plissees an Fenstern und Dachfenstern"),
-    cardImage: img("sonnenschutz", "card-wohnraum.jpg", "Heller Wohnraum mit Plissee und Lamellenvorhang an der Fensterfront"),
+    cardImage: img("sonnenschutz", "plissee-raum.jpg", "Plissee am Fenster eines hellen Wohnraums"),
     benefitsTitle: "Warum innenliegender Sonnenschutz?",
     benefits: [
       { title: "Effektiver Blend- & Sichtschutz", text: "Schützt zuverlässig vor neugierigen Blicken und störender Sonneneinstrahlung – ideal für Bildschirmarbeit im Homeoffice und entspannte Wohnräume." },
@@ -1128,8 +1128,8 @@ export const products: Product[] = [
       "Moderne Sonnenschutzanlagen machen den Alltag komfortabler, sicherer und energieeffizienter. Mit elektrischen Antrieben und intelligenten Steuerungen bedienen Sie Rollläden, Raffstore und Markisen bequem per Knopfdruck, Funk oder App.",
       "Wir setzen dabei hauptsächlich auf Somfy, einen der großen Hersteller für Smart-Home- und Antriebstechnik. Zusätzlich arbeiten wir mit WAREMA WMS, ideal für Bestandsanlagen oder kabellose Nachrüstungen.",
     ],
-    heroImage: img("steuerung-antriebe", "hero-tablet.jpg", "Frau steuert die Raffstores im Wohnzimmer bequem per Tablet"),
-    cardImage: img("steuerung-antriebe", "card-somfy-set.jpg", "Somfy-Handsender, Rohrmotor und Smartphone mit Steuerungs-App"),
+    heroImage: { src: "/images/produkte/steuerung-antriebe/funk.jpg", alt: "Markise auf der Terrasse wird per Funk-Handsender gesteuert", position: "object-[70%_center]" },
+    cardImage: { src: "/images/produkte/raffstore/bedienung/tahoma-switch.jpg", alt: "Somfy-TaHoma-Zentrale auf einem Holztisch" },
     benefitsTitle: "Warum motorisieren?",
     benefits: [
       { title: "Komfort auf Knopfdruck", text: "Verabschieden Sie sich vom Kurbeln: Bewegen Sie Rollläden, Raffstore oder Markisen ganz bequem per Wandschalter, Handsender oder App." },

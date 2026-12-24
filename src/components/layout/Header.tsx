@@ -3,7 +3,8 @@ import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/Button";
 import { IconPhone } from "@/components/icons/UiIcons";
 import { company } from "@/data/company";
-import { businessColumns, productColumns, serviceColumns } from "@/lib/navigation";
+import { businessColumns, productMenuAreas, serviceColumns } from "@/lib/navigation";
+import { ProductMenu } from "./ProductMenu";
 import { MegaMenu, NavLink } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
 
@@ -16,21 +17,7 @@ export function Header() {
         </Link>
 
         <nav className="hidden h-full items-center gap-7 lg:flex" aria-label="Hauptmenü">
-          <MegaMenu
-            label="Produkte"
-            overviewHref="/produkte"
-            overviewLabel="Alle Produkte nach Bereichen"
-            columns={productColumns}
-            wide
-            feature={{
-              href: "/#finder",
-              eyebrow: "In einer Minute",
-              title: "Welcher Sonnenschutz passt zu Ihnen?",
-              text: "Fünf kurze Fragen, eine klare Empfehlung. Danach beraten wir Sie gern vor Ort.",
-              image: "/images/home/montage-garten.jpg",
-              cta: "Finder starten",
-            }}
-          />
+          <ProductMenu areas={productMenuAreas} />
           <MegaMenu
             label="Service"
             overviewHref="/leistungen"

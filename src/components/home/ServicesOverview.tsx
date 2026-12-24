@@ -20,7 +20,7 @@ export function ServicesOverview({ background = "surface" }: { background?: "san
                 0{groupIndex + 1}
               </p>
               <h2 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">{group.title}</h2>
-              <p className={`mt-3 text-lg ${groupIndex === 1 ? "text-white/70" : "text-brand-ink-soft"}`}>{group.text}</p>
+              <p className={`mt-3 text-lg ${groupIndex === 1 ? "text-white/80" : "text-brand-ink-soft"}`}>{group.text}</p>
             </div>
             <div className="mt-10 grid gap-5 md:grid-cols-2">
               {group.slugs.map((slug, index) => {
@@ -47,7 +47,7 @@ export function ServicesOverview({ background = "surface" }: { background?: "san
                       </div>
                       <div className="flex flex-1 flex-col p-6 sm:p-7">
                         <h3 className="text-xl font-bold">{service.name}</h3>
-                        <p className={`mt-2 flex-1 text-sm leading-relaxed ${groupIndex === 1 ? "text-white/70" : "text-brand-ink-soft"}`}>
+                        <p className={`mt-2 flex-1 text-base leading-relaxed ${groupIndex === 1 ? "text-white/80" : "text-brand-ink-soft"}`}>
                           {service.shortDescription}
                         </p>
                         <span

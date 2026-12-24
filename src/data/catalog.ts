@@ -24,7 +24,7 @@ export const productAreas: ProductArea[] = [
     title: "Am Fenster",
     claim: "Schatten, Sichtschutz und Sicherheit von außen",
     text: "Rollläden, Raffstores und Insektenschutz sitzen außen vor dem Glas. So bleibt die Wärme draußen, bevor sie ins Haus kommt.",
-    image: { src: "/images/produkte/raffstore/card-wohnhaus.jpg", alt: "Wohnhaus mit Raffstores vor den Fenstern" },
+    image: { src: "/images/produkte/raffstore/projekt-holzfassade.jpg", alt: "Raffstore an einer Holzfassade, montiert von Westerwalbesloh" },
     slugs: ["raffstore", "rollladen", "insektentschutz"],
   },
   {
@@ -33,7 +33,7 @@ export const productAreas: ProductArea[] = [
     title: "Auf der Terrasse",
     claim: "Schatten für draußen, genau dort, wo Sie sitzen",
     text: "Markisen für Terrasse, Balkon und Fassade sowie Sonnenschirme für Garten und Gastronomie, in Maß und Stoff passend zum Haus.",
-    image: { src: "/images/produkte/markisen/card-garten-lounge.jpg", alt: "Terrasse mit ausgefahrener Markise und Lounge-Möbeln" },
+    image: { src: "/images/produkte/markisen/projekt-giebelhaus.jpg", alt: "Senkrechte Markise an der Terrasse eines Giebelhauses, montiert von Westerwalbesloh" },
     slugs: ["markisen", "sonnenschirme"],
   },
   {
@@ -42,7 +42,7 @@ export const productAreas: ProductArea[] = [
     title: "Im Raum",
     claim: "Licht lenken, Blicke abhalten, Räume gestalten",
     text: "Plissees, Rollos, Jalousien und Vorhänge für Wohnräume, Büros und Dachfenster, millimetergenau gefertigt.",
-    image: { src: "/images/produkte/sonnenschutz/card-wohnraum.jpg", alt: "Wohnraum mit innenliegendem Sonnenschutz am Fenster" },
+    image: { src: "/images/produkte/sonnenschutz/hero-wohnzimmer-plissee.jpg", alt: "Wohnzimmer mit Plissees an Fenstern und Dachfenstern" },
     slugs: ["sonnenschutz"],
   },
   {
@@ -51,7 +51,7 @@ export const productAreas: ProductArea[] = [
     title: "Steuern & automatisieren",
     claim: "Ein Tastendruck, eine App oder ganz von selbst",
     text: "Motoren, Funk, Sensoren und Smart Home von Somfy und WAREMA, auch zum Nachrüsten an bestehenden Anlagen.",
-    image: { src: "/images/produkte/steuerung-antriebe/card-somfy-set.jpg", alt: "Somfy-Steuerung mit Funksender und Bedienteil" },
+    image: { src: "/images/produkte/steuerung-antriebe/funk.jpg", alt: "Markise auf der Terrasse wird per Funk-Handsender gesteuert" },
     slugs: ["steuerung-antriebe"],
   },
 ];

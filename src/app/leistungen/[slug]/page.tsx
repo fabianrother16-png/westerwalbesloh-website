@@ -83,9 +83,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           )}
           <a
             href={company.phoneHref}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/85 hover:text-white"
+            className="inline-flex items-center gap-2 text-base font-semibold text-brand-ink hover:text-brand-accent"
           >
-            <IconPhone className="h-4 w-4 text-brand-accent-soft" />
+            <IconPhone className="h-4 w-4 text-brand-accent" />
             {company.phoneDisplay}
           </a>
         </div>

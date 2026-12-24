@@ -23,7 +23,7 @@ export default function NotFound() {
           <Button href="/" size="lg">
             Zur Startseite
           </Button>
-          <Button href="/kontakt" variant="ghost" size="lg">
+          <Button href="/kontakt" variant="secondary" size="lg">
             Kontakt aufnehmen
           </Button>
         </div>

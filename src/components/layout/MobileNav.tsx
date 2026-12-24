@@ -38,7 +38,7 @@ export function MobileNav() {
 
   const close = () => setOpen(false);
   const itemClass = "flex items-center justify-between py-2.5 text-[0.95rem] text-brand-ink-soft active:text-brand-accent";
-  const headClass = "text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-brand-ink-soft";
+  const headClass = "text-sm font-semibold uppercase tracking-[0.1em] text-brand-ink-soft";
 
   return (
     <div className="lg:hidden">

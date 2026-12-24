@@ -1,5 +1,6 @@
 import { productAreas, productBySlug, productLabel, productTypes, serviceBySlug } from "@/data/catalog";
 import type { MenuColumn } from "@/components/layout/MegaMenu";
+import type { ProductMenuArea } from "@/components/layout/ProductMenu";
 
 /** Produkte: vier Bereiche nach dem Ort am Haus, jedes Produkt mit seinen Arten als Unterpunkte. */
 export const productColumns: MenuColumn[] = productAreas.map((area) => ({
@@ -12,6 +13,24 @@ export const productColumns: MenuColumn[] = productAreas.map((area) => ({
       href: `/produkte/${slug}`,
       label: productLabel(product),
       types: productTypes(product, 4),
+    };
+  }),
+}));
+
+/** Produktmenü in zwei Stufen: Bereich links, Produkte mit Foto rechts. */
+export const productMenuAreas: ProductMenuArea[] = productAreas.map((area) => ({
+  id: area.id,
+  number: area.number,
+  title: area.title,
+  claim: area.claim,
+  products: area.slugs.map((slug) => {
+    const product = productBySlug(slug);
+    return {
+      href: `/produkte/${slug}`,
+      name: productLabel(product),
+      description: product.shortDescription,
+      image: product.cardImage.src,
+      types: productTypes(product, area.slugs.length === 1 ? 8 : 4),
     };
   }),
 }));

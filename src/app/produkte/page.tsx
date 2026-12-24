@@ -44,9 +44,9 @@ export default function ProdukteOverviewPage() {
               <Link
                 key={area.id}
                 href={`#${area.id}`}
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md transition-colors hover:bg-white hover:text-brand-ink"
+                className="rounded-full border border-brand-border bg-white px-4 py-2.5 text-base font-semibold text-brand-ink transition-colors hover:border-brand-accent hover:text-brand-accent"
               >
-                <span className="mr-1.5 font-mono text-brand-accent-soft">{area.number}</span>
+                <span className="mr-1.5 font-mono text-brand-accent">{area.number}</span>
                 {area.title}
               </Link>
             ))}

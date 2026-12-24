@@ -45,6 +45,7 @@ export default function KontaktPage() {
         image="/images/home/team.jpg"
         imageAlt="Das Team von Westerwalbesloh vor der Firmenhalle"
         imagePosition="object-[center_8%]"
+        imageShape="landscape"
         imageUnoptimized
       />
       <Section background="surface">

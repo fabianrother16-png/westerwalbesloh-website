@@ -392,3 +392,27 @@ html:not([data-winter-break="over"]) :is(.hero-regular, .winter-off) {
     animation: none;
   }
 }
+
+/* Progress line under the hero photos. */
+.hero-progress {
+  width: 0;
+  animation: hero-progress linear forwards;
+}
+@keyframes hero-progress {
+  to {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-progress {
+    width: 100%;
+    animation: none;
+  }
+}
+
+/* Runde 2 (24.12.): auf Laptops alles etwas größer, damit es leichter zu lesen ist. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 106.25%;
+  }
+}

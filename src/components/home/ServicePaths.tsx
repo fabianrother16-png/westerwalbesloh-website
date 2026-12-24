@@ -27,7 +27,7 @@ export function ServicePaths() {
     <section className="bg-brand-sand py-20 sm:py-28">
       <div className="mx-auto max-w-(--container-content) px-5 sm:px-8">
         <div className="max-w-2xl">
-          <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-brand-accent">Service</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-accent">Service</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-ink sm:text-5xl">Neu bauen oder reparieren?</h2>
           <p className="mt-4 text-lg leading-relaxed text-brand-ink-soft">
             Beides machen wir selbst, mit festangestellten Monteuren aus Gütersloh.
@@ -58,7 +58,7 @@ export function ServicePaths() {
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <h3 className="text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">{path.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-brand-ink-soft">{service.shortDescription}</p>
+                    <p className="mt-2 text-base leading-relaxed text-brand-ink-soft">{service.shortDescription}</p>
                     <ul className="mt-5 space-y-2">
                       {path.points.map((point) => (
                         <li key={point} className="flex items-center gap-2.5 text-sm text-brand-ink">
@@ -83,13 +83,13 @@ export function ServicePaths() {
           <div className="grid-lines relative overflow-hidden rounded-[1.75rem] bg-brand-ink p-6 text-white sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="max-w-2xl">
-                <p className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-brand-accent-soft">
+                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-accent-soft">
                   Für Gewerbe & öffentliche Träger
                 </p>
                 <h3 className="mt-3 text-2xl font-bold tracking-tight sm:text-4xl">
                   Schulen, Hallen, Verwaltung: planen, montieren, warten.
                 </h3>
-                <p className="mt-3 text-white/70">
+                <p className="mt-3 text-white/80">
                   Großanlagen aus einer Hand, mit Wartung und Dokumentation der Betreiberpflichten.
                 </p>
               </div>
