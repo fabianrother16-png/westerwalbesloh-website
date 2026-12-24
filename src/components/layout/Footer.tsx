@@ -152,16 +152,6 @@ export function Footer() {
             <p>
               © {year} {company.legalName}. Alle Rechte vorbehalten.
             </p>
-            <a
-              href="https://marketing-rother.de"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center gap-2 hover:text-white"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/partner/rother-marketing.png" alt="" width={22} height={15} className="h-[15px] w-auto opacity-80" />
-              Website von Rother Marketing GbR
-            </a>
           </div>
           <div className="flex gap-5">
             <Link href="/impressum" className="hover:text-white">
