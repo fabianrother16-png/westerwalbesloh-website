@@ -6,7 +6,7 @@ import { IconMail, IconMapPin, IconPhone, IconStar } from "@/components/icons/Ui
 import { company } from "@/data/company";
 import { productAreas, productBySlug, productLabel, serviceGroups, serviceBySlug } from "@/data/catalog";
 
-const headingClass = "text-sm font-semibold uppercase tracking-[0.1em] text-brand-ink-soft";
+const headingClass = "text-base font-semibold text-brand-ink";
 const linkClass = "text-brand-ink transition-colors hover:text-brand-accent";
 
 export function Footer() {
@@ -19,10 +19,10 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr] lg:gap-16">
           <div>
             <Logo className="h-24 w-auto" />
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-brand-ink-soft">
+            <p className="mt-6 max-w-xs text-base leading-relaxed text-brand-ink-soft">
               {company.slogan}
             </p>
-            <div className="mt-6 flex flex-col gap-3 text-sm text-brand-ink">
+            <div className="mt-6 flex flex-col gap-3 text-base text-brand-ink">
               <a href={company.phoneHref} className="flex items-center gap-2.5 font-semibold hover:text-brand-primary">
                 <IconPhone className="h-4 w-4 text-brand-accent" />
                 {company.phoneDisplay}

@@ -91,7 +91,7 @@ export function SonnenschutzFinder({ products }: { products: FinderProduct[] }) 
   )}`;
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-brand-border bg-white shadow-xl shadow-brand-ink/5">
+    <div className="overflow-hidden rounded-lg border border-brand-border bg-white shadow-xl shadow-brand-ink/5">
       {/* Progress: one segment per question */}
       <div className="flex gap-1.5 px-6 pt-6 sm:px-10 sm:pt-8" aria-hidden="true">
         {finderQuestions.map((question, index) => (
@@ -127,9 +127,9 @@ export function SonnenschutzFinder({ products }: { products: FinderProduct[] }) 
                   key={option.label}
                   type="button"
                   onClick={() => setAnswers((list) => [...list, index])}
-                  className="group flex items-center gap-4 rounded-2xl border border-brand-border bg-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-lg hover:shadow-brand-accent/10 sm:flex-col sm:items-start sm:p-5"
+                  className="group flex items-center gap-4 rounded-md border border-brand-border bg-white p-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-lg hover:shadow-brand-accent/10 sm:flex-col sm:items-start sm:p-5"
                 >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-accent-soft/40 text-brand-primary transition-colors duration-200 group-hover:bg-brand-accent group-hover:text-white">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-brand-accent-soft/40 text-brand-primary transition-colors duration-200 group-hover:bg-brand-accent group-hover:text-white">
                     <OptionIcon icon={option.icon} className="h-6 w-6" />
                   </span>
                   <span className="text-sm font-semibold leading-snug text-brand-ink sm:text-base">{option.label}</span>
@@ -165,7 +165,7 @@ export function SonnenschutzFinder({ products }: { products: FinderProduct[] }) 
               {best && (
                 <Link
                   href={`/produkte/${best.slug}`}
-                  className="group relative flex min-h-[18rem] overflow-hidden rounded-3xl bg-brand-primary-dark text-white"
+                  className="group relative flex min-h-[18rem] overflow-hidden rounded-lg bg-brand-primary-dark text-white"
                 >
                   <Image
                     src={best.image.src}
@@ -191,7 +191,7 @@ export function SonnenschutzFinder({ products }: { products: FinderProduct[] }) 
                 </Link>
               )}
               {second && (
-                <Link href={`/produkte/${second.slug}`} className="group flex flex-col overflow-hidden rounded-3xl border border-brand-border bg-white">
+                <Link href={`/produkte/${second.slug}`} className="group flex flex-col overflow-hidden rounded-lg border border-brand-border bg-white">
                   <span className="relative block aspect-[16/9] overflow-hidden">
                     <Image
                       src={second.image.src}
@@ -214,7 +214,7 @@ export function SonnenschutzFinder({ products }: { products: FinderProduct[] }) 
             </div>
 
             {wantsMotorization && (
-              <p className="mt-5 rounded-2xl bg-brand-sand p-4 text-sm text-brand-ink-soft">
+              <p className="mt-5 rounded-md bg-brand-sand p-4 text-sm text-brand-ink-soft">
                 Sie wünschen sich eine motorisierte Lösung – dazu passen unsere{" "}
                 <Link href="/produkte/steuerung-antriebe" className="font-semibold text-brand-primary hover:text-brand-accent">
                   Steuerungen &amp; Antriebe

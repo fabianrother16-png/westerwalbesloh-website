@@ -1,24 +1,25 @@
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost";
+type Variant = "primary" | "secondary" | "ghost" | "light";
 type Size = "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-brand-accent text-white hover:bg-brand-accent-dark shadow-sm shadow-brand-accent/20",
+    "bg-brand-accent text-white hover:bg-brand-accent-dark ",
   secondary:
     "bg-white text-brand-primary border border-brand-border hover:border-brand-primary hover:bg-brand-sand",
   ghost: "text-white border border-white/40 hover:bg-white/10",
+  light: "bg-white text-brand-ink hover:bg-brand-accent-soft",
 };
 
 const sizes: Record<Size, string> = {
   md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-base",
+  lg: "px-7 py-4 text-base",
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-accent whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60";
 
 type CommonProps = {
   children: ReactNode;

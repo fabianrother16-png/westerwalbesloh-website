@@ -116,7 +116,7 @@ export function SmartHomeDemo() {
 
       <DemoStatus title="Ein Fingertipp, alles fährt" value="Somfy Smart Home" text={message(scene, sensors)} />
 
-      <div className="mt-2 rounded-2xl border border-brand-border bg-brand-sand p-3">
+      <div className="mt-2 rounded-md border border-brand-border bg-brand-sand p-3">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink-soft">Szenen</p>
         <div className="mt-2 grid grid-cols-3 gap-2">
           {scenes.map((item) => (
@@ -125,7 +125,7 @@ export function SmartHomeDemo() {
               type="button"
               onClick={() => apply(item.key, sensors)}
               aria-pressed={scene === item.key}
-              className={`rounded-xl px-2 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
+              className={`rounded-md px-2 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                 scene === item.key ? "bg-brand-accent text-white shadow" : "bg-white text-brand-primary hover:bg-brand-accent-soft/40"
               }`}
             >

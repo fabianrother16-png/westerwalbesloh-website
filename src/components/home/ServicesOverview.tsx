@@ -30,7 +30,7 @@ export function ServicesOverview({ background = "surface" }: { background?: "san
                   <Reveal key={slug} delay={index * 70}>
                     <Link
                       href={`/leistungen/${slug}`}
-                      className={`group flex h-full flex-col overflow-hidden rounded-[1.75rem] border transition-all duration-300 hover:-translate-y-1 ${
+                      className={`group flex h-full flex-col overflow-hidden rounded-lg border transition-all duration-300 hover:-translate-y-1 ${
                         groupIndex === 1
                           ? "border-white/15 bg-white/5 hover:border-white/40"
                           : "border-brand-border bg-white hover:border-brand-accent hover:shadow-xl hover:shadow-brand-ink/10"

@@ -30,7 +30,7 @@ export function Testimonials() {
       <div className={`mt-12 grid gap-5 ${layout.grid}`}>
         {testimonials.map((testimonial, index) => (
           <Reveal key={testimonial.author} delay={index * 60} className={layout.span(index)}>
-            <figure className="flex h-full flex-col rounded-3xl border border-brand-border bg-brand-sand p-6">
+            <figure className="flex h-full flex-col rounded-lg border border-brand-border bg-brand-sand p-6">
               <div className="flex gap-1 text-brand-accent">
                 {Array.from({ length: testimonial.rating }).map((_, i) => (
                   <IconStar key={i} className="h-4 w-4 fill-current" />

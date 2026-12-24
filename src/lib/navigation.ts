@@ -1,6 +1,7 @@
 import { productAreas, productBySlug, productLabel, productTypes, serviceBySlug } from "@/data/catalog";
 import type { MenuColumn } from "@/components/layout/MegaMenu";
 import type { ProductMenuArea } from "@/components/layout/ProductMenu";
+import type { ProductPanelItem } from "@/components/layout/ProductPanel";
 
 /** Produkte: vier Bereiche nach dem Ort am Haus, jedes Produkt mit seinen Arten als Unterpunkte. */
 export const productColumns: MenuColumn[] = productAreas.map((area) => ({
@@ -108,3 +109,17 @@ export const mobileBusinessLinks = [
   { href: "/leistungen/objektbau-projekte", label: "Objektbau & Projekte" },
   { href: "/leistungen/wartung", label: "Wartung & Prüfung" },
 ];
+
+/** Produktmenü (Konzept 3): alle Produkte als Fotokacheln, mit dem Bereich als kleiner Zeile darüber. */
+export const productPanelItems: ProductPanelItem[] = productAreas.flatMap((area) =>
+  area.slugs.map((slug) => {
+    const product = productBySlug(slug);
+    return {
+      href: `/produkte/${slug}`,
+      name: productLabel(product),
+      area: area.title,
+      description: product.shortDescription,
+      image: product.cardImage.src,
+    };
+  }),
+);

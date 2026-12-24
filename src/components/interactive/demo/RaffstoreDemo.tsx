@@ -48,7 +48,7 @@ export function RaffstoreDemo() {
 
   return (
     <div className="flex h-full flex-col">
-      <svg viewBox="0 0 400 300" className="w-full rounded-2xl bg-[#eef2f6]" role="img" aria-label={`Raffstore mit ${angle} Grad Lamellenstellung: ${state.title}`}>
+      <svg viewBox="0 0 400 300" className="w-full rounded-md bg-[#eef2f6]" role="img" aria-label={`Raffstore mit ${angle} Grad Lamellenstellung: ${state.title}`}>
         <defs>
           <linearGradient id={id("sky")} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#8fc3f2" />

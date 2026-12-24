@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { ContactSuccess } from "@/components/contact/ContactSuccess";
 
 const inputClasses =
-  "w-full rounded-xl border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-ink placeholder:text-brand-ink-soft/50 focus-visible:outline-2 focus-visible:outline-brand-accent";
+  "w-full rounded-md border border-brand-border bg-white px-4 py-2.5 text-sm text-brand-ink placeholder:text-brand-ink-soft/50 focus-visible:outline-2 focus-visible:outline-brand-accent";
 const labelClasses = "mb-1.5 block text-sm font-medium text-brand-ink";
 
 export function ContactForm() {
@@ -73,7 +73,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-brand-border bg-white p-6 sm:p-8"
+      className="rounded-lg border border-brand-border bg-white p-6 sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
@@ -207,7 +207,7 @@ export function ContactForm() {
       </label>
 
       {status === "error" && (
-        <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-brand-error">
+        <p className="mt-4 rounded-md bg-red-50 px-4 py-3 text-sm text-brand-error">
           {errorMessage}
         </p>
       )}

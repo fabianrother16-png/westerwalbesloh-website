@@ -457,7 +457,7 @@ export function SunCalculator({ latitude, longitude }: { latitude: number; longi
           </button>
         </div>
 
-        <p className="mt-3 rounded-xl bg-brand-sand px-4 py-3 text-sm text-brand-ink" aria-live="polite">
+        <p className="mt-3 rounded-md bg-brand-sand px-4 py-3 text-sm text-brand-ink" aria-live="polite">
           <span className="font-bold tabular-nums">{formatTime(current.hour)} Uhr:</span>{" "}
           {isDay
             ? `Sonne im ${compassLabel(current.azimuth)}, ${Math.round(current.elevation)}° hoch – ${
@@ -467,22 +467,22 @@ export function SunCalculator({ latitude, longitude }: { latitude: number; longi
         </p>
 
         <dl className="mt-5 grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-brand-border p-4">
+          <div className="rounded-md border border-brand-border p-4">
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink-soft">Sonne auf dem Fenster</dt>
             <dd className="mt-1 text-lg font-bold leading-snug text-brand-ink">{day.runs.length ? `${windowText} Uhr` : "keine direkte Sonne"}</dd>
           </div>
-          <div className="rounded-2xl border border-brand-border p-4">
+          <div className="rounded-md border border-brand-border p-4">
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink-soft">Dauer</dt>
             <dd className="mt-1 text-lg font-bold text-brand-ink">{day.hoursOnWindow > 0 ? formatDuration(day.hoursOnWindow) : "–"}</dd>
           </div>
-          <div className="rounded-2xl border border-brand-border p-4">
+          <div className="rounded-md border border-brand-border p-4">
             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink-soft">Wärme ohne Sonnenschutz</dt>
             <dd className="mt-1 text-lg font-bold text-brand-ink">{peakWatts > 0 ? `bis ca. ${peakWatts.toLocaleString("de-DE")} W` : "–"}</dd>
             {people > 0 && <dd className="text-xs text-brand-ink-soft">so viel wie {people === 1 ? "eine zusätzliche Person" : `${people} zusätzliche Personen`} im Raum</dd>}
           </div>
         </dl>
 
-        <div className="mt-5 rounded-2xl bg-brand-primary-dark p-5 text-white sm:p-6">
+        <div className="mt-5 rounded-md bg-brand-primary-dark p-5 text-white sm:p-6">
           <p className="text-lg font-bold">{tip.title}</p>
           <p className="mt-2 text-sm leading-relaxed text-white/80">{tip.text}</p>
           {(month <= 2 || month >= 11) && (

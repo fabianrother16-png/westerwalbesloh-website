@@ -29,7 +29,7 @@ export function WhyUs() {
         </Reveal>
 
         <Reveal delay={120} className="order-1 lg:order-2">
-          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl">
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg">
             <Image
               src="/images/home/firmensitz.jpg"
               alt="Firmengebäude von Westerwalbesloh mit großem Schriftzug und zwei Toren im Innenhof"

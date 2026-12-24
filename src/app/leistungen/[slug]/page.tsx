@@ -105,8 +105,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 {service.introHighlights.map((item) => {
                   const Icon = HIGHLIGHT_ICONS[item.icon];
                   return (
-                    <li key={item.title} className="flex items-start gap-4 rounded-2xl border border-brand-border bg-brand-sand p-5">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-accent text-white shadow-md shadow-brand-accent/25">
+                    <li key={item.title} className="flex items-start gap-4 rounded-md border border-brand-border bg-brand-sand p-5">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-brand-accent text-white shadow-md shadow-brand-accent/25">
                         <Icon className="h-6 w-6" />
                       </span>
                       <span>
@@ -121,7 +121,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {service.introPoints && (
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {service.introPoints.map((point) => (
-                  <li key={point} className="flex items-start gap-3 rounded-2xl border border-brand-border bg-brand-sand p-4 text-brand-ink">
+                  <li key={point} className="flex items-start gap-3 rounded-md border border-brand-border bg-brand-sand p-4 text-brand-ink">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-accent text-white">
                       <IconCheck className="h-3.5 w-3.5" strokeWidth={3} />
                     </span>
@@ -133,7 +133,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </Reveal>
           <Reveal delay={120} className="space-y-6">
             {service.introImage && (
-              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                 <Image
                   src={service.introImage.src}
                   alt={service.introImage.alt}
@@ -143,7 +143,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 />
               </div>
             )}
-            <aside className="rounded-3xl bg-brand-primary p-7 text-white">
+            <aside className="rounded-lg bg-brand-primary p-7 text-white">
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">
                 Direkter Draht
               </p>

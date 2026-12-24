@@ -78,7 +78,7 @@ export function Showroom() {
         aria-labelledby={`showroom-tab-${active}`}
         className="mt-8 grid items-center gap-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14"
       >
-        <div className="relative rounded-3xl bg-white p-5 text-brand-ink shadow-2xl shadow-black/25 sm:p-7">
+        <div className="relative rounded-lg bg-white p-5 text-brand-ink shadow-2xl shadow-black/25 sm:p-7">
           <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-amber-300 px-3 py-1 text-xs font-bold text-brand-ink shadow-md">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand-ink" />
             Live-Demo – probieren Sie es aus
@@ -100,7 +100,7 @@ export function Showroom() {
               </li>
             ))}
           </ul>
-          <p className="mt-6 flex gap-3 rounded-2xl border border-white/15 bg-white/5 p-4 text-sm leading-relaxed text-white/75">
+          <p className="mt-6 flex gap-3 rounded-md border border-white/15 bg-white/5 p-4 text-sm leading-relaxed text-white/75">
             <IconSparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
             {copy.note}
           </p>

@@ -10,7 +10,7 @@ export function ProcessSteps() {
           <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-accent-soft">So arbeiten wir</p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">In fünf Schritten zu Ihrer neuen Anlage</h2>
         </div>
-        <div className="relative mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="relative mt-14 grid gap-px overflow-hidden rounded-lg border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-5">
           {company.process.map((item, index) => (
             <Reveal key={item.step} delay={index * 80} className="h-full">
               <div className="relative flex h-full flex-col bg-brand-ink p-6 sm:p-7">

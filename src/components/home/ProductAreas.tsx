@@ -26,7 +26,7 @@ export function ProductAreasBento() {
         <div className="mt-12 grid gap-5 md:grid-cols-2">
           {productAreas.map((area, index) => (
             <Reveal key={area.id} delay={(index % 2) * 80}>
-              <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-brand-border bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-ink/8">
+              <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-brand-border bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-ink/8">
                 <Link href={`/produkte#${area.id}`} className="relative block aspect-[16/10] overflow-hidden bg-brand-sand">
                   <Image
                     src={area.image.src}
@@ -95,7 +95,7 @@ export function ProductAreasDetail() {
                   const types = productTypes(product, 8);
                   return (
                     <Reveal key={slug} delay={productIndex * 70}>
-                      <article className="group overflow-hidden rounded-[1.75rem] border border-brand-border bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-ink/8">
+                      <article className="group overflow-hidden rounded-lg border border-brand-border bg-white transition-shadow duration-300 hover:shadow-xl hover:shadow-brand-ink/8">
                         <div className="grid sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
                           <Link href={`/produkte/${slug}`} className="relative block aspect-[4/3] overflow-hidden sm:aspect-auto sm:min-h-72">
                             <Image
@@ -123,7 +123,7 @@ export function ProductAreasDetail() {
                                   <li key={type.label}>
                                     <Link
                                       href={type.href}
-                                      className="flex h-full items-center justify-between gap-2 rounded-xl border border-brand-border px-3 py-2 text-[0.8rem] font-medium text-brand-ink transition-colors hover:border-brand-accent hover:text-brand-accent"
+                                      className="flex h-full items-center justify-between gap-2 rounded-md border border-brand-border px-3 py-2 text-[0.8rem] font-medium text-brand-ink transition-colors hover:border-brand-accent hover:text-brand-accent"
                                     >
                                       {type.label}
                                       <IconArrowRight className="h-3 w-3 shrink-0 opacity-50" />

@@ -42,7 +42,7 @@ export function ServiceArea() {
           </div>
         </Reveal>
         <Reveal delay={120} className="relative">
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl sm:aspect-[4/3] lg:aspect-[4/5]">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg sm:aspect-[4/3] lg:aspect-[4/5]">
             <Image
               src="/images/projekte/firmenwagen-objekt.jpg"
               alt="Firmenwagen von Westerwalbesloh im Einsatz bei einem Kunden in Ostwestfalen-Lippe"
@@ -51,7 +51,7 @@ export function ServiceArea() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 left-6 rounded-2xl bg-white px-6 py-4 shadow-xl shadow-brand-ink/10 sm:left-auto sm:-right-6">
+          <div className="absolute -bottom-6 left-6 rounded-md bg-white px-6 py-4 shadow-xl shadow-brand-ink/10 sm:left-auto sm:-right-6">
             <p className="text-sm font-semibold text-brand-ink">{company.legalName}</p>
             <p className="mt-1 text-sm text-brand-ink-soft">
               {company.street}, {company.zip} {company.city}

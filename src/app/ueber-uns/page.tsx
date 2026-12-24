@@ -72,7 +72,7 @@ export default function UeberUnsPage() {
 
         <dl className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {facts.map((fact, index) => (
-            <Reveal key={fact.label} delay={index * 70} className="rounded-2xl border border-brand-border bg-brand-sand px-5 py-4">
+            <Reveal key={fact.label} delay={index * 70} className="rounded-md border border-brand-border bg-brand-sand px-5 py-4">
               <dt className="text-2xl font-bold tracking-tight text-brand-primary sm:text-3xl">{fact.value}</dt>
               <dd className="mt-1 text-sm text-brand-ink-soft">{fact.label}</dd>
             </Reveal>
@@ -84,10 +84,10 @@ export default function UeberUnsPage() {
           <DrawLine className="absolute top-7 right-[16%] left-[16%] hidden h-0.5 lg:block" />
           {chapters.map((chapter, index) => (
             <Reveal as="li" key={chapter.year} delay={index * 120} className="relative flex flex-col">
-              <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-primary text-white shadow-lg shadow-brand-primary/25 lg:mx-auto">
+              <span className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-md bg-brand-primary text-white shadow-lg shadow-brand-primary/25 lg:mx-auto">
                 <chapter.icon className="h-7 w-7" />
               </span>
-              <div className="mt-5 flex-1 rounded-3xl border border-brand-border bg-white p-6 sm:p-7">
+              <div className="mt-5 flex-1 rounded-lg border border-brand-border bg-white p-6 sm:p-7">
                 <p className="text-4xl font-bold tracking-tight text-brand-accent">{chapter.year}</p>
                 <h3 className="mt-2 text-xl font-bold text-brand-ink">{chapter.title}</h3>
                 <div className="mt-3 space-y-3 text-[0.95rem] leading-relaxed text-brand-ink-soft">
@@ -102,7 +102,7 @@ export default function UeberUnsPage() {
 
         <Reveal className="mt-12">
           <figure>
-            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl sm:aspect-[21/9]">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-lg sm:aspect-[21/9]">
               <Image
                 src="/images/home/firmensitz.jpg"
                 alt="Firmengebäude von Westerwalbesloh mit großem Schriftzug und zwei Toren im Innenhof"
@@ -117,7 +117,7 @@ export default function UeberUnsPage() {
           </figure>
         </Reveal>
 
-        <Reveal className="relative mt-12 overflow-hidden rounded-3xl bg-brand-primary-dark p-8 text-white sm:p-10">
+        <Reveal className="relative mt-12 overflow-hidden rounded-lg bg-brand-primary-dark p-8 text-white sm:p-10">
           <div aria-hidden="true" className="pointer-events-none absolute -top-20 -right-16 h-64 w-64 rounded-full bg-brand-accent/30 blur-3xl" />
           <p className="relative text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">Unser Versprechen</p>
           <p className="relative mt-3 max-w-4xl text-xl leading-relaxed sm:text-2xl">{story[5]}</p>
@@ -134,7 +134,7 @@ export default function UeberUnsPage() {
           {team.map((member, index) => (
             <Reveal key={member.name} delay={index * 70}>
               <figure className="group">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-3xl bg-brand-border">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-brand-border">
                   {member.photo && (
                     <Image
                       src={member.photo}

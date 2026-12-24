@@ -53,7 +53,7 @@ export function ProductMenu({ areas }: { areas: ProductMenuArea[] }) {
         }`}
       >
         <div className="mx-auto max-w-(--container-content) px-5 sm:px-8">
-          <div className="mt-2 grid grid-cols-[17rem_1fr] overflow-hidden rounded-[1.75rem] border border-brand-border bg-white shadow-2xl shadow-brand-ink/15">
+          <div className="mt-2 grid grid-cols-[17rem_1fr] overflow-hidden rounded-lg border border-brand-border bg-white shadow-2xl shadow-brand-ink/15">
             <div className="flex flex-col border-r border-brand-border bg-brand-sand p-3">
               <p className="px-3 pt-2 pb-3 text-sm font-semibold text-brand-ink-soft">Bereiche</p>
               {areas.map((area) => {
@@ -65,7 +65,7 @@ export function ProductMenu({ areas }: { areas: ProductMenuArea[] }) {
                     onClick={close}
                     onPointerEnter={() => setActiveId(area.id)}
                     onFocus={() => setActiveId(area.id)}
-                    className={`flex items-center justify-between gap-3 rounded-2xl px-3 py-3 transition-colors ${
+                    className={`flex items-center justify-between gap-3 rounded-md px-3 py-3 transition-colors ${
                       isActive ? "bg-white text-brand-ink shadow-sm" : "text-brand-ink-soft hover:text-brand-ink"
                     }`}
                   >
@@ -82,7 +82,7 @@ export function ProductMenu({ areas }: { areas: ProductMenuArea[] }) {
               <Link
                 href="/#finder"
                 onClick={close}
-                className="mt-auto rounded-2xl border border-brand-border bg-white px-4 py-3.5 text-sm text-brand-ink-soft transition-colors hover:border-brand-accent"
+                className="mt-auto rounded-md border border-brand-border bg-white px-4 py-3.5 text-sm text-brand-ink-soft transition-colors hover:border-brand-accent"
               >
                 <span className="block font-bold text-brand-ink">Unsicher, was passt?</span>
                 <span className="mt-0.5 flex items-center gap-1 text-brand-accent">
@@ -102,7 +102,7 @@ export function ProductMenu({ areas }: { areas: ProductMenuArea[] }) {
                 {active.products.map((product) => (
                   <div key={product.href} className={active.products.length === 1 ? "col-span-2" : ""}>
                     <Link href={product.href} onClick={close} className="group/item block">
-                      <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-brand-sand">
+                      <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-brand-sand">
                         {armed && (
                           <Image
                             src={product.image}

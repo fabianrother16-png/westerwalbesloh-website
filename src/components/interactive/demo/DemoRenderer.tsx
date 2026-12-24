@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { DemoKey } from "./demoConfig";
 
 function Placeholder() {
-  return <div className="aspect-[4/3] w-full animate-pulse rounded-2xl bg-[#eef2f6]" />;
+  return <div className="aspect-[4/3] w-full animate-pulse rounded-md bg-[#eef2f6]" />;
 }
 
 // Each demo is its own chunk, so a page only loads the demos it actually shows.

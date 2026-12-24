@@ -33,17 +33,11 @@ export function PageHero({
   imageShape?: "portrait" | "landscape";
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-brand-border bg-white">
-      <div className="slats-dark pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-50 lg:block" aria-hidden="true" />
-      <div
-        className={`relative mx-auto grid max-w-(--container-content) gap-10 px-5 py-12 sm:px-8 sm:py-16 ${
-          image ? "lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14" : ""
-        }`}
-      >
+    <section className="bg-white">
+      <div className="mx-auto max-w-(--container-content) px-5 pt-10 pb-10 sm:px-8 sm:pt-16 sm:pb-12">
         <Reveal>
           {eyebrow && (
-            <p className="flex items-center gap-2 text-sm font-semibold text-brand-accent">
-              <span className="h-px w-6 bg-brand-accent" aria-hidden="true" />
+            <p className="text-base font-medium text-brand-accent">
               {eyebrowHref ? (
                 <Link href={eyebrowHref} className="hover:underline">
                   {eyebrow}
@@ -53,39 +47,50 @@ export function PageHero({
               )}
             </p>
           )}
-          <h1 className="mt-4 max-w-3xl text-[2.25rem] leading-[1.05] font-bold tracking-[-0.03em] text-brand-ink sm:text-6xl">
-            {title}
-          </h1>
-          {description && <p className="mt-5 max-w-xl text-lg leading-relaxed text-brand-ink-soft sm:text-xl">{description}</p>}
-          {children && <div className="mt-8">{children}</div>}
-          {highlights && highlights.length > 0 && (
-            <dl className="mt-10 grid max-w-2xl grid-cols-2 gap-x-6 gap-y-5 border-t border-brand-border pt-6 sm:grid-cols-4">
-              {highlights.map((item) => (
-                <div key={item.value}>
-                  <dt className="text-lg leading-tight font-bold text-brand-ink">{item.value}</dt>
-                  <dd className="mt-1 text-sm leading-snug text-brand-ink-soft">{item.label}</dd>
-                </div>
-              ))}
-            </dl>
-          )}
-        </Reveal>
-        {image && (
-          <Reveal delay={120}>
-            <div className={`relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-brand-sand shadow-2xl shadow-brand-ink/15 ${imageShape === "portrait" ? "lg:aspect-square" : "lg:aspect-[3/2]"}`}>
-              <Image
-                src={image}
-                alt={imageAlt ?? ""}
-                fill
-                loading="eager"
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 45vw, 100vw"
-                unoptimized={imageUnoptimized}
-                className={`hero-zoom object-cover ${imagePosition}`}
-              />
+          <div className="mt-4 grid gap-6 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+            <h1 className="text-[2.4rem] leading-[1.02] font-medium tracking-[-0.04em] text-brand-ink sm:text-6xl lg:text-[4.4rem]">
+              {title}
+            </h1>
+            <div>
+              {description && <p className="text-lg leading-relaxed text-brand-ink-soft sm:text-xl">{description}</p>}
+              {children && <div className="mt-7">{children}</div>}
             </div>
-          </Reveal>
-        )}
+          </div>
+        </Reveal>
       </div>
+      {image && (
+        <div className="mx-auto max-w-[96rem] sm:px-8">
+          <div
+            className={`relative overflow-hidden bg-brand-sand sm:rounded-md ${
+              imageShape === "portrait" ? "aspect-[4/3] sm:aspect-[21/9]" : "aspect-[3/2] sm:aspect-[21/9]"
+            }`}
+          >
+            <Image
+              src={image}
+              alt={imageAlt ?? ""}
+              fill
+              loading="eager"
+              fetchPriority="high"
+              sizes="100vw"
+              unoptimized={imageUnoptimized}
+              className={`hero-zoom object-cover ${imagePosition}`}
+            />
+          </div>
+        </div>
+      )}
+      {highlights && highlights.length > 0 && (
+        <div className="mx-auto max-w-(--container-content) px-5 sm:px-8">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-b border-brand-border py-8 sm:grid-cols-4">
+            {highlights.map((item) => (
+              <div key={item.value} className="border-l border-brand-border pl-4">
+                <dt className="text-xl leading-tight font-semibold text-brand-ink">{item.value}</dt>
+                <dd className="mt-1 text-base leading-snug text-brand-ink-soft">{item.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+      {!highlights?.length && <div className="h-10 sm:h-16" />}
     </section>
   );
 }

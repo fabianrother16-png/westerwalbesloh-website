@@ -21,7 +21,7 @@ export function ContactSuccess({ onReset }: { onReset: () => void }) {
       ref={ref}
       tabIndex={-1}
       role="status"
-      className="swap-in scroll-mt-28 self-start overflow-hidden rounded-3xl border border-brand-border bg-white text-center outline-none"
+      className="swap-in scroll-mt-28 self-start overflow-hidden rounded-lg border border-brand-border bg-white text-center outline-none"
     >
       <div className="px-6 pt-10 pb-9 sm:px-12 sm:pt-12">
         <Logo className="mx-auto h-28 w-auto sm:h-32" />

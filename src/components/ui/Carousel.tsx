@@ -31,7 +31,7 @@ export function Carousel({ items }: { items: CarouselItem[] }) {
           <figure
             key={item.src}
             data-slide
-            className="group relative aspect-[4/5] w-[78%] shrink-0 snap-center overflow-hidden rounded-3xl sm:w-[46%] lg:w-[30%]"
+            className="group relative aspect-[4/5] w-[78%] shrink-0 snap-center overflow-hidden rounded-lg sm:w-[46%] lg:w-[30%]"
           >
             <Image
               src={item.src}

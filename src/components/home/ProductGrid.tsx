@@ -35,7 +35,7 @@ export function ProductGrid({
             >
               <Link
                 href={`/produkte/${product.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-xl hover:shadow-brand-ink/10"
+                className="group flex h-full flex-col overflow-hidden rounded-lg border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-xl hover:shadow-brand-ink/10"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden">
                   <Image
@@ -61,7 +61,7 @@ export function ProductGrid({
           );
         })}
         <Reveal delay={140} className="w-[82%] shrink-0 snap-start sm:w-auto">
-          <div className="flex h-full flex-col justify-between rounded-3xl bg-brand-primary p-8 text-white">
+          <div className="flex h-full flex-col justify-between rounded-lg bg-brand-primary p-8 text-white">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">
                 Noch unsicher?

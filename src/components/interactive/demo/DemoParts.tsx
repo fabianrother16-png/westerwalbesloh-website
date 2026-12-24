@@ -118,7 +118,7 @@ export function useTween<T extends Record<string, number>>(initial: T) {
 
 export function DemoScene({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <svg viewBox="0 0 400 300" className="w-full rounded-2xl bg-[#eef2f6]" role="img" aria-label={label}>
+    <svg viewBox="0 0 400 300" className="w-full rounded-md bg-[#eef2f6]" role="img" aria-label={label}>
       {children}
     </svg>
   );

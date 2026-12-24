@@ -23,7 +23,7 @@ export function Logo({
 
   // The original logo has black lettering, so on dark backgrounds it sits on a white tile.
   if (onDark) {
-    return <span className="inline-flex rounded-2xl bg-white p-3">{image}</span>;
+    return <span className="inline-flex rounded-md bg-white p-3">{image}</span>;
   }
   return image;
 }

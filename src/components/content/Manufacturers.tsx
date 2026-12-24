@@ -21,7 +21,7 @@ export function Manufacturers({
         <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3">
           {manufacturers.map((manufacturer, index) => (
             <Reveal key={manufacturer.name} delay={index * 70}>
-              <div className="flex h-32 items-center justify-center rounded-3xl border border-brand-border bg-white p-6">
+              <div className="flex h-32 items-center justify-center rounded-lg border border-brand-border bg-white p-6">
                 {manufacturer.logo && (
                   <Image
                     src={manufacturer.logo.src}
@@ -40,9 +40,9 @@ export function Manufacturers({
         <div className={`mt-10 grid gap-6 ${manufacturers.length > 1 ? "lg:grid-cols-2" : ""}`}>
           {manufacturers.map((manufacturer, index) => (
             <Reveal key={manufacturer.name} delay={index * 90}>
-              <article className="flex h-full flex-col gap-6 rounded-3xl border border-brand-border bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+              <article className="flex h-full flex-col gap-6 rounded-lg border border-brand-border bg-white p-6 sm:flex-row sm:items-center sm:p-8">
                 {manufacturer.logo && (
-                  <div className="flex h-28 w-full shrink-0 items-center justify-center rounded-2xl bg-brand-sand p-4 sm:w-44">
+                  <div className="flex h-28 w-full shrink-0 items-center justify-center rounded-md bg-brand-sand p-4 sm:w-44">
                     <Image
                       src={manufacturer.logo.src}
                       alt={`${manufacturer.name} Logo`}

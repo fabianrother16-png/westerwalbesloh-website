@@ -1,5 +1,5 @@
-import { Section } from "@/components/ui/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Container } from "@/components/ui/Container";
+import { Heading } from "@/components/start/Sections";
 import { Reveal } from "@/components/ui/Reveal";
 import { SonnenschutzFinder, type FinderProduct } from "@/components/finder/SonnenschutzFinder";
 import { products } from "@/data/products";
@@ -15,16 +15,17 @@ const finderProducts: FinderProduct[] = products.map((product) => ({
 
 export function FinderSection() {
   return (
-    <Section id="finder" background="surface" className="scroll-mt-20">
-      <SectionHeading
-        eyebrow="Sonnenschutz-Finder"
-        title="In wenigen Klicks zur passenden Empfehlung"
-        description="Beantworten Sie fünf kurze Fragen – wir zeigen Ihnen, welches Produkt zu Ihrem Vorhaben passt."
-        align="center"
-      />
-      <Reveal className="mt-12">
-        <SonnenschutzFinder products={finderProducts} />
-      </Reveal>
-    </Section>
+    <section id="finder" className="scroll-mt-24 bg-white py-16 sm:py-24">
+      <Container>
+        <Heading
+          kicker="Sonnenschutz-Finder"
+          title="Fünf Fragen, eine klare Empfehlung."
+          text="Sie wissen noch nicht, was zu Ihrem Fenster oder Ihrer Terrasse passt? Klicken Sie sich durch, wir zeigen Ihnen die passenden Produkte."
+        />
+        <Reveal className="mt-12">
+          <SonnenschutzFinder products={finderProducts} />
+        </Reveal>
+      </Container>
+    </section>
   );
 }

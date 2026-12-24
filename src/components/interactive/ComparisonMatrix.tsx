@@ -101,7 +101,7 @@ export function ComparisonMatrix() {
       </div>
 
       {/* Result */}
-      <div className="mt-6 rounded-2xl bg-brand-primary-dark p-5 text-white sm:p-6" aria-live="polite">
+      <div className="mt-6 rounded-md bg-brand-primary-dark p-5 text-white sm:p-6" aria-live="polite">
         {ranking.length === 0 ? (
           <p className="text-white/80">Wählen Sie oben aus, was Ihnen wichtig ist – wir zeigen Ihnen, welcher Sonnenschutz am besten passt.</p>
         ) : (
@@ -146,7 +146,7 @@ export function ComparisonMatrix() {
       </div>
 
       {/* Full matrix on larger screens */}
-      <div className="mt-8 hidden overflow-hidden rounded-2xl border border-brand-border bg-white md:block">
+      <div className="mt-8 hidden overflow-hidden rounded-md border border-brand-border bg-white md:block">
         <table className="w-full text-center text-sm">
           <caption className="sr-only">Welcher Sonnenschutz eignet sich wofür</caption>
           <thead>
@@ -192,7 +192,7 @@ export function ComparisonMatrix() {
             .filter((entry) => entry.value > 0)
             .sort((a, b) => b.value - a.value);
           return (
-            <li key={wish.key} className={`rounded-2xl border p-4 ${selected.includes(wish.key) ? "border-brand-accent bg-brand-accent-soft/20" : "border-brand-border bg-white"}`}>
+            <li key={wish.key} className={`rounded-md border p-4 ${selected.includes(wish.key) ? "border-brand-accent bg-brand-accent-soft/20" : "border-brand-border bg-white"}`}>
               <p className="font-semibold text-brand-ink">{wish.label}</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {fits.map((entry) => (

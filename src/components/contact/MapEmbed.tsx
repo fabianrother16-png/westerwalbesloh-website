@@ -11,7 +11,7 @@ export function MapEmbed() {
 
   if (!clicked && !consent?.externalMedia) {
     return (
-      <div className="flex h-72 flex-col items-center justify-center gap-3 rounded-3xl border border-brand-border bg-brand-sand p-6 text-center">
+      <div className="flex h-72 flex-col items-center justify-center gap-3 rounded-lg border border-brand-border bg-brand-sand p-6 text-center">
         <p className="text-sm text-brand-ink-soft">
           Beim Laden der Karte wird eine Verbindung zu Google Maps hergestellt. Dabei können Daten
           an Google übertragen werden.
@@ -30,7 +30,7 @@ export function MapEmbed() {
     <iframe
       title="Anfahrt zu Westerwalbesloh GmbH Rollladenbau"
       src={`https://www.google.com/maps?q=${query}&output=embed`}
-      className="h-72 w-full rounded-3xl border border-brand-border"
+      className="h-72 w-full rounded-lg border border-brand-border"
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
     />

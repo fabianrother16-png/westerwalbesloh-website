@@ -64,7 +64,7 @@ export function MegaMenu({
         } ${suppressed ? "!invisible !opacity-0" : ""}`}
       >
         <div className={wide ? "mx-auto max-w-(--container-content) px-5 sm:px-8" : ""}>
-          <div className="mt-2 overflow-hidden rounded-[1.75rem] border border-brand-border bg-white shadow-2xl shadow-brand-ink/15">
+          <div className="mt-2 overflow-hidden rounded-lg border border-brand-border bg-white shadow-2xl shadow-brand-ink/15">
             <div className={`grid gap-px bg-brand-border ${feature ? (wide ? "grid-cols-[repeat(4,1fr)_1.25fr]" : "grid-cols-[1fr_1fr_1.1fr]") : wide ? "grid-cols-4" : "grid-cols-2"}`}>
               {columns.map((column) => (
                 <div key={column.title} className="bg-white p-6">
@@ -143,7 +143,7 @@ export function MegaMenu({
 
 export function NavLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <Link href={href} className="nav-link py-2 text-[0.95rem] font-medium text-brand-ink transition-colors hover:text-brand-accent">
+    <Link href={href} className="nav-link py-2 text-base font-medium text-brand-ink transition-colors hover:text-brand-accent">
       {children}
     </Link>
   );

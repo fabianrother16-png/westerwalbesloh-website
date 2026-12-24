@@ -10,7 +10,7 @@ export function AboutIntro() {
     <Section background="sand">
       <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <Reveal className="relative">
-          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-3xl">
+          <div className="relative aspect-[3/2] w-full overflow-hidden rounded-lg">
             {/* unoptimized: Originaldatei ohne Neukomprimierung ausliefern (Wunsch Fabian) */}
             <Image
               src="/images/home/team.jpg"
@@ -20,7 +20,7 @@ export function AboutIntro() {
               className="object-cover"
             />
           </div>
-          <div className="absolute -bottom-6 left-6 rounded-2xl bg-brand-accent px-6 py-4 text-white shadow-xl shadow-brand-accent/30 sm:left-auto sm:-right-6">
+          <div className="absolute -bottom-6 left-6 rounded-md bg-brand-accent px-6 py-4 text-white shadow-xl shadow-brand-accent/30 sm:left-auto sm:-right-6">
             <p className="text-3xl font-bold leading-none">{company.founded}</p>
             <p className="mt-1 text-sm text-white">gegründet in Gütersloh</p>
           </div>

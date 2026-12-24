@@ -34,7 +34,7 @@ export function Comparison() {
         title="Darum lohnt sich der Fachbetrieb"
         description="Was Sie bekommen, wenn Sie bei einem seit 1959 familiengeführten Fachbetrieb kaufen – statt von der Stange."
       />
-      <Reveal className="mt-12 overflow-hidden rounded-3xl border border-brand-border">
+      <Reveal className="mt-12 overflow-hidden rounded-lg border border-brand-border">
         <div className="grid sm:grid-cols-2">
           <div className="bg-brand-primary p-6 sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-wide text-white/80">

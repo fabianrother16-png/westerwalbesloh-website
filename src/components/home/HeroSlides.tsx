@@ -21,7 +21,7 @@ export function HeroSlides({ slides }: { slides: HeroSlide[] }) {
 
   return (
     <div className="relative">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-brand-ink shadow-2xl shadow-brand-ink/20 sm:aspect-[4/3] lg:aspect-[5/6]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-lg bg-brand-ink shadow-2xl shadow-brand-ink/20 sm:aspect-[4/3] lg:aspect-[5/6]">
         {slides.map((slide, index) => (
           <Image
             key={slide.src}

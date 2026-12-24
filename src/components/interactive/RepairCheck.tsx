@@ -32,7 +32,7 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
-      <div className="rounded-3xl bg-white p-5 text-brand-ink sm:p-7">
+      <div className="rounded-lg bg-white p-5 text-brand-ink sm:p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-ink-soft">1. Was ist betroffen?</p>
         <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
           {repairAreas.map((item) => {
@@ -46,7 +46,7 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
                   setAreaKey(item.key);
                   setSymptomIndex(null);
                 }}
-                className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left text-sm font-semibold transition-colors ${
+                className={`flex items-center gap-2.5 rounded-md border p-3 text-left text-sm font-semibold transition-colors ${
                   active ? "border-brand-accent bg-brand-accent text-white" : "border-brand-border bg-white text-brand-ink hover:border-brand-accent hover:bg-brand-sand"
                 }`}
               >
@@ -68,7 +68,7 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
                   type="button"
                   aria-pressed={active}
                   onClick={() => chooseSymptom(index)}
-                  className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left text-sm font-semibold transition-colors ${
+                  className={`flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-left text-sm font-semibold transition-colors ${
                     active ? "border-brand-accent bg-brand-accent-soft/30 text-brand-primary" : "border-brand-border text-brand-ink hover:border-brand-accent hover:bg-brand-sand"
                   }`}
                 >
@@ -81,13 +81,13 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
             })}
           </div>
         ) : (
-          <p className="mt-3 rounded-2xl border border-dashed border-brand-border px-4 py-5 text-sm text-brand-ink-soft">
+          <p className="mt-3 rounded-md border border-dashed border-brand-border px-4 py-5 text-sm text-brand-ink-soft">
             Wählen Sie zuerst oben aus, welche Anlage betroffen ist.
           </p>
         )}
       </div>
 
-      <div ref={result} className="scroll-mt-24 rounded-3xl border border-white/15 bg-white/5 p-6 sm:p-8" aria-live="polite">
+      <div ref={result} className="scroll-mt-24 rounded-lg border border-white/15 bg-white/5 p-6 sm:p-8" aria-live="polite">
         {area && symptom ? (
           <div key={`${area.key}-${symptomIndex}`} className="swap-in">
             <p className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">
@@ -98,7 +98,7 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
             <p className="mt-5 text-xs font-semibold uppercase tracking-[0.12em] text-white/60">Was meist dahintersteckt</p>
             <p className="mt-1.5 leading-relaxed text-white/85">{symptom.cause}</p>
             {symptom.tip && (
-              <div className="mt-5 flex gap-3 rounded-2xl bg-white/10 p-4 text-sm leading-relaxed text-white/85">
+              <div className="mt-5 flex gap-3 rounded-md bg-white/10 p-4 text-sm leading-relaxed text-white/85">
                 <IconSparkles className="mt-0.5 h-4 w-4 shrink-0 text-amber-300" />
                 <p>
                   <span className="font-semibold text-white">Das können Sie selbst prüfen: </span>
@@ -107,7 +107,7 @@ export function RepairCheck({ phoneHref, phoneDisplay }: { phoneHref: string; ph
               </div>
             )}
             {symptom.warning && (
-              <p className="mt-4 rounded-2xl border border-amber-300/50 bg-amber-300/10 p-4 text-sm leading-relaxed text-amber-100">
+              <p className="mt-4 rounded-md border border-amber-300/50 bg-amber-300/10 p-4 text-sm leading-relaxed text-amber-100">
                 <span className="font-semibold text-amber-200">Wichtig: </span>
                 {symptom.warning}
               </p>

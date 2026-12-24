@@ -42,7 +42,7 @@ export function ServicePaths() {
               <Reveal key={path.slug} delay={index * 80}>
                 <Link
                   href={`/leistungen/${path.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent hover:shadow-xl hover:shadow-brand-ink/10"
+                  className="group flex h-full flex-col overflow-hidden rounded-lg border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent hover:shadow-xl hover:shadow-brand-ink/10"
                 >
                   <div className="relative aspect-[16/9] overflow-hidden">
                     <Image
@@ -80,7 +80,7 @@ export function ServicePaths() {
 
         {/* Business customers: own band, own wording. */}
         <Reveal className="mt-4">
-          <div className="grid-lines relative overflow-hidden rounded-[1.75rem] bg-brand-ink p-6 text-white sm:p-10">
+          <div className="grid-lines relative overflow-hidden rounded-lg bg-brand-ink p-6 text-white sm:p-10">
             <div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <div className="max-w-2xl">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-brand-accent-soft">
@@ -98,7 +98,7 @@ export function ServicePaths() {
                   <Link
                     key={slug}
                     href={`/leistungen/${slug}`}
-                    className="group inline-flex items-center justify-between gap-6 rounded-2xl border border-white/15 bg-white/5 px-5 py-4 text-sm font-semibold transition-colors hover:border-white/40 hover:bg-white/10"
+                    className="group inline-flex items-center justify-between gap-6 rounded-md border border-white/15 bg-white/5 px-5 py-4 text-sm font-semibold transition-colors hover:border-white/40 hover:bg-white/10"
                   >
                     {slug === "wartung" ? "Wartung & Prüfung" : "Objektbau & Projekte"}
                     <IconArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

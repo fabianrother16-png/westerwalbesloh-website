@@ -60,7 +60,7 @@ export function LiveSun({ latitude, longitude }: { latitude: number; longitude: 
   return (
     <Link
       href="/ratgeber#sonnenstand"
-      className="swap-in group block w-72 rounded-3xl border border-white/20 bg-white/10 p-5 text-white shadow-2xl shadow-black/20 backdrop-blur-md transition-colors hover:bg-white/15"
+      className="swap-in group block w-72 rounded-lg border border-white/20 bg-white/10 p-5 text-white shadow-2xl shadow-black/20 backdrop-blur-md transition-colors hover:bg-white/15"
     >
       <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-accent-soft">
         <span className={`h-2 w-2 rounded-full ${isDay ? "animate-pulse bg-amber-300" : "bg-white/50"}`} />

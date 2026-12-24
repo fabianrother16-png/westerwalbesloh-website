@@ -30,7 +30,7 @@ export function KnowledgeSection({
           />
           <dl className="mt-8 grid gap-4 sm:grid-cols-2">
             {facts.map((fact) => (
-              <div key={fact.value} className="rounded-2xl border border-brand-border bg-white p-5">
+              <div key={fact.value} className="rounded-md border border-brand-border bg-white p-5">
                 <dt className="text-3xl font-bold tracking-tight text-brand-primary">{fact.value}</dt>
                 <dd className="mt-1 text-sm leading-relaxed text-brand-ink-soft">{fact.text}</dd>
               </div>
@@ -45,7 +45,7 @@ export function KnowledgeSection({
             </div>
           )}
         </Reveal>
-        <Reveal delay={120} className="rounded-3xl border border-brand-border bg-white p-6 shadow-xl shadow-brand-ink/5 sm:p-8">
+        <Reveal delay={120} className="rounded-lg border border-brand-border bg-white p-6 shadow-xl shadow-brand-ink/5 sm:p-8">
           <HeatChart />
         </Reveal>
       </div>

@@ -149,7 +149,7 @@ export function ChatWidget() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-4 bottom-24 z-50 flex h-[min(32rem,70vh)] flex-col overflow-hidden rounded-3xl border border-brand-border bg-white shadow-2xl sm:inset-x-auto sm:right-7 sm:w-96">
+        <div className="fixed inset-x-4 bottom-24 z-50 flex h-[min(32rem,70vh)] flex-col overflow-hidden rounded-lg border border-brand-border bg-white shadow-2xl sm:inset-x-auto sm:right-7 sm:w-96">
           <div className="flex items-center gap-3 bg-brand-primary px-5 py-4 text-white">
             <IconSparkles className="h-5 w-5 text-brand-accent-soft" />
             <div>
@@ -170,7 +170,7 @@ export function ChatWidget() {
                     <button
                       key={prompt}
                       onClick={() => sendMessage(prompt)}
-                      className="rounded-xl border border-brand-border px-3.5 py-2.5 text-left text-sm text-brand-ink-soft hover:border-brand-primary hover:text-brand-primary"
+                      className="rounded-md border border-brand-border px-3.5 py-2.5 text-left text-sm text-brand-ink-soft hover:border-brand-primary hover:text-brand-primary"
                     >
                       {prompt}
                     </button>
@@ -182,7 +182,7 @@ export function ChatWidget() {
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${
+                className={`max-w-[85%] whitespace-pre-wrap rounded-md px-4 py-2.5 text-sm leading-relaxed ${
                   message.role === "user"
                     ? "ml-auto bg-brand-primary text-white"
                     : "bg-brand-sand text-brand-ink"
@@ -203,7 +203,7 @@ export function ChatWidget() {
             ))}
 
             {error && (
-              <p className="rounded-xl bg-red-50 px-3.5 py-2.5 text-sm text-brand-error">
+              <p className="rounded-md bg-red-50 px-3.5 py-2.5 text-sm text-brand-error">
                 {error}{" "}
                 <Link href="/kontakt" className="underline">
                   Zum Kontaktformular

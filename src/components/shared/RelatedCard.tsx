@@ -18,7 +18,7 @@ export function RelatedCard({
   return (
     <Link
       href={href}
-      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-lg hover:shadow-brand-ink/5"
+      className="group flex h-full flex-col overflow-hidden rounded-lg border border-brand-border bg-white transition-all duration-300 hover:-translate-y-1 hover:border-brand-primary hover:shadow-lg hover:shadow-brand-ink/5"
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden">
         {image ? (

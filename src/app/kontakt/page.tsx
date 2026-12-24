@@ -50,12 +50,12 @@ export default function KontaktPage() {
       />
       <Section background="surface">
         <div className="grid gap-10 lg:grid-cols-[1fr_0.7fr]">
-          <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-3xl bg-brand-sand" />}>
+          <Suspense fallback={<div className="h-[40rem] animate-pulse rounded-lg bg-brand-sand" />}>
             <ContactForm />
           </Suspense>
 
           <div className="space-y-6">
-            <figure className="overflow-hidden rounded-3xl border border-brand-border bg-white">
+            <figure className="overflow-hidden rounded-lg border border-brand-border bg-white">
               <div className="relative aspect-[3/2]">
                 <Image
                   src="/images/home/firmensitz.jpg"
@@ -69,7 +69,7 @@ export default function KontaktPage() {
                 Hier finden Sie uns: {company.street}, {company.zip} {company.city}
               </figcaption>
             </figure>
-            <div className="rounded-3xl border border-brand-border bg-brand-sand p-6">
+            <div className="rounded-lg border border-brand-border bg-brand-sand p-6">
               <h2 className="text-lg font-bold text-brand-ink">Direkt erreichbar</h2>
               <div className="mt-4 space-y-4 text-sm">
                 <a

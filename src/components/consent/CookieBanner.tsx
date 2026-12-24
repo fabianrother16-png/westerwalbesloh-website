@@ -55,7 +55,7 @@ export function CookieBanner() {
       aria-describedby="cookie-banner-text"
       className="fixed inset-x-0 bottom-0 z-[60] p-3 sm:inset-x-auto sm:bottom-6 sm:left-6 sm:max-w-md sm:p-0"
     >
-      <div className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-3xl border border-brand-border bg-white p-6 shadow-2xl shadow-brand-ink/15 sm:max-h-[calc(100dvh-3rem)]">
+      <div className="max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-lg border border-brand-border bg-white p-6 shadow-2xl shadow-brand-ink/15 sm:max-h-[calc(100dvh-3rem)]">
         <p id="cookie-banner-title" className="text-base font-bold text-brand-ink">
           Cookies &amp; externe Dienste
         </p>
@@ -73,7 +73,7 @@ export function CookieBanner() {
 
         {showSettings && (
           <div className="mt-5 space-y-3">
-            <label className="flex items-start gap-3 rounded-2xl border border-brand-border bg-brand-sand p-4">
+            <label className="flex items-start gap-3 rounded-md border border-brand-border bg-brand-sand p-4">
               <input type="checkbox" checked disabled className="mt-1 h-4 w-4 accent-brand-primary" />
               <span className="text-sm">
                 <span className="block font-semibold text-brand-ink">Notwendig</span>
@@ -85,7 +85,7 @@ export function CookieBanner() {
             {optionalCategories.map((category) => (
               <label
                 key={category.key}
-                className="flex cursor-pointer items-start gap-3 rounded-2xl border border-brand-border p-4"
+                className="flex cursor-pointer items-start gap-3 rounded-md border border-brand-border p-4"
               >
                 <input
                   type="checkbox"

@@ -29,7 +29,7 @@ const REELS = [
 ];
 
 const cardClass =
-  "flex aspect-[9/16] w-full flex-col items-center justify-center rounded-3xl border border-brand-border bg-white p-6 text-center";
+  "flex aspect-[9/16] w-full flex-col items-center justify-center rounded-lg border border-brand-border bg-white p-6 text-center";
 
 export function InstagramReels() {
   const consent = useConsent();
@@ -54,7 +54,7 @@ export function InstagramReels() {
       </div>
 
       {!enabled && (
-        <div className="mt-8 flex flex-col gap-4 rounded-3xl border border-brand-border bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-4 rounded-lg border border-brand-border bg-white p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-xl text-sm leading-relaxed text-brand-ink-soft">
             Zum Anzeigen der Reels wird eine Verbindung zu Instagram (Meta) hergestellt, dabei
             werden Daten wie Ihre IP-Adresse übertragen.{" "}
@@ -101,7 +101,7 @@ export function InstagramReels() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden rounded-3xl bg-brand-primary-dark p-6 text-center text-white"
+                  className="group relative flex aspect-[9/16] w-full flex-col items-center justify-center overflow-hidden rounded-lg bg-brand-primary-dark p-6 text-center text-white"
                 >
                   <Image
                     src={cover}

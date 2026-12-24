@@ -13,7 +13,7 @@ export function ProjectGrid({ items, ctaHref }: { items: ProjectPhoto[]; ctaHref
       {items.map((item) => (
         <figure
           key={item.src}
-          className={`group relative w-[80%] shrink-0 snap-start overflow-hidden rounded-3xl sm:w-auto ${
+          className={`group relative w-[80%] shrink-0 snap-start overflow-hidden rounded-lg sm:w-auto ${
             wide ? "aspect-[16/10] sm:col-span-2 lg:aspect-[16/9]" : "aspect-[4/5]"
           }`}
         >
@@ -32,7 +32,7 @@ export function ProjectGrid({ items, ctaHref }: { items: ProjectPhoto[]; ctaHref
         </figure>
       ))}
       {items.length < 3 && (
-        <div className={`relative flex min-h-[20rem] w-[80%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-3xl bg-brand-primary-dark p-8 text-white sm:w-auto ${ctaSpan}`}>
+        <div className={`relative flex min-h-[20rem] w-[80%] shrink-0 snap-start flex-col justify-end overflow-hidden rounded-lg bg-brand-primary-dark p-8 text-white sm:w-auto ${ctaSpan}`}>
           <Image
             src="/images/team/christoph-kulik.jpg"
             alt=""

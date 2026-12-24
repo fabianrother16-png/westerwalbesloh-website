@@ -157,7 +157,7 @@ export default function RatgeberPage() {
           title="Wann scheint die Sonne auf Ihr Fenster?"
           description="Wählen Sie die Himmelsrichtung Ihres Fensters und den Monat. Der Rechner zeigt, wann die Sonne kommt, wie viel Wärme sie mitbringt – und welcher Sonnenschutz dazu passt."
         />
-        <Reveal className="mt-10 rounded-3xl border border-brand-border bg-white p-5 shadow-xl shadow-brand-ink/5 sm:p-8">
+        <Reveal className="mt-10 rounded-lg border border-brand-border bg-white p-5 shadow-xl shadow-brand-ink/5 sm:p-8">
           <SunCalculator latitude={company.geo.latitude} longitude={company.geo.longitude} />
         </Reveal>
       </Section>
@@ -183,9 +183,9 @@ export default function RatgeberPage() {
         />
         <dl className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {glossary.map((item, index) => (
-            <Reveal key={item.term} delay={(index % 3) * 60} className="flex flex-col rounded-2xl border border-brand-border bg-white p-5">
+            <Reveal key={item.term} delay={(index % 3) * 60} className="flex flex-col rounded-md border border-brand-border bg-white p-5">
               <dt className="flex items-center gap-3 text-lg font-bold text-brand-ink">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft/40 text-brand-primary">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-accent-soft/40 text-brand-primary">
                   <ProductIcon icon={item.icon} className="h-5 w-5" />
                 </span>
                 {item.term}

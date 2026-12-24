@@ -15,7 +15,7 @@ export function CtaBanner() {
 
   return (
     <section className="px-5 py-16 sm:px-8 sm:py-24">
-      <Reveal className="group relative mx-auto max-w-(--container-content) overflow-hidden rounded-[2rem] bg-brand-ink text-white shadow-2xl shadow-brand-ink/25">
+      <Reveal className="group relative mx-auto max-w-(--container-content) overflow-hidden rounded-lg bg-brand-ink text-white shadow-2xl shadow-brand-ink/25">
         <Image
           src="/images/kontakt/terrasse.jpg"
           alt=""
@@ -59,7 +59,7 @@ export function CtaBanner() {
 
           {/* Glass badges floating over the photo on large screens. */}
           <div className="hidden shrink-0 flex-col gap-4 lg:flex">
-            <div className="float-soft rounded-2xl border border-white/25 bg-white/10 px-6 py-5 backdrop-blur-md">
+            <div className="float-soft rounded-md border border-white/25 bg-white/10 px-6 py-5 backdrop-blur-md">
               <div className="flex gap-0.5 text-amber-300" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <IconStar key={index} className="h-4 w-4" />
@@ -68,7 +68,7 @@ export function CtaBanner() {
               <p className="mt-2 text-2xl font-bold">{company.reviews.rating.toLocaleString("de-DE")} von 5</p>
               <p className="text-sm text-white/75">bei Google-Bewertungen</p>
             </div>
-            <div className="float-soft float-delay rounded-2xl border border-white/25 bg-white/10 px-6 py-5 backdrop-blur-md">
+            <div className="float-soft float-delay rounded-md border border-white/25 bg-white/10 px-6 py-5 backdrop-blur-md">
               <p className="text-2xl font-bold">{years}+ Jahre</p>
               <p className="text-sm text-white/75">Erfahrung in Gütersloh &amp; OWL</p>
             </div>

@@ -78,15 +78,15 @@ export function NumberedCards({
       {items.map((item, index) => (
         <Reveal key={item.title} delay={index * 70} className={span(index)}>
           <div
-            className={`group h-full rounded-3xl border border-brand-border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent hover:shadow-xl hover:shadow-brand-ink/5 ${cardBackground}`}
+            className={`group h-full rounded-lg border border-brand-border p-6 transition-all duration-300 hover:-translate-y-1 hover:border-brand-accent hover:shadow-xl hover:shadow-brand-ink/5 ${cardBackground}`}
           >
             {item.illustration && (
-              <div className="-mx-2 -mt-2 mb-5 rounded-2xl bg-white/70 px-2 py-3">
+              <div className="-mx-2 -mt-2 mb-5 rounded-md bg-white/70 px-2 py-3">
                 <AufmassIllustration kind={item.illustration} />
               </div>
             )}
             <div className="flex items-start justify-between gap-4">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-accent text-white shadow-md shadow-brand-accent/25 transition-transform duration-300 group-hover:scale-110">
+              <span className="flex h-10 w-10 items-center justify-center rounded-md bg-brand-accent text-white shadow-md shadow-brand-accent/25 transition-transform duration-300 group-hover:scale-110">
                 {item.icon ? (
                   (() => {
                     const Icon = HIGHLIGHT_ICONS[item.icon];
@@ -114,7 +114,7 @@ export function NumberedCards({
 
 function SideImage({ image }: { image: ImageRef }) {
   return (
-    <Reveal delay={120} className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl">
+    <Reveal delay={120} className="relative aspect-[4/3] w-full overflow-hidden rounded-lg">
       <Image
         src={image.src}
         alt={image.alt}
@@ -135,7 +135,7 @@ function VariantsBlock({ section, background }: { section: Extract<ContentSectio
       <div className={`mt-12 grid gap-6 ${layout.grid}`}>
         {section.items.map((item, index) => (
           <Reveal key={item.title} delay={(index % 3) * 90} className={layout.span(index)}>
-            <article className={`group flex h-full flex-col overflow-hidden rounded-3xl border border-brand-border ${cardBackground}`}>
+            <article className={`group flex h-full flex-col overflow-hidden rounded-lg border border-brand-border ${cardBackground}`}>
               <div className={`relative w-full overflow-hidden ${layout.aspect(index)}`}>
                 {item.visual === "ral-faecher" ? (
                   <RalFaecher />
@@ -159,7 +159,7 @@ function VariantsBlock({ section, background }: { section: Extract<ContentSectio
                     {item.options.map((option) => (
                       <li key={option.label}>
                         <figure>
-                          <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-brand-border bg-white">
+                          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-brand-border bg-white">
                             <Image
                               src={option.image.src}
                               alt={option.image.alt}
@@ -180,12 +180,12 @@ function VariantsBlock({ section, background }: { section: Extract<ContentSectio
         ))}
       </div>
       {section.swatches && (
-        <Reveal className={`mt-6 rounded-3xl border border-brand-border p-6 sm:p-8 ${cardBackground}`}>
+        <Reveal className={`mt-6 rounded-lg border border-brand-border p-6 sm:p-8 ${cardBackground}`}>
           <h3 className="text-lg font-bold text-brand-ink">{section.swatches.title}</h3>
           {section.swatches.text && <p className="mt-2 max-w-3xl text-sm leading-relaxed text-brand-ink-soft">{section.swatches.text}</p>}
           <ul className="mt-5 grid grid-cols-4 gap-3 sm:grid-cols-8">
             {section.swatches.items.map((swatch) => (
-              <li key={swatch.src} className="relative aspect-square overflow-hidden rounded-xl border border-brand-border shadow-sm">
+              <li key={swatch.src} className="relative aspect-square overflow-hidden rounded-md border border-brand-border shadow-sm">
                 <Image src={swatch.src} alt={swatch.alt} fill sizes="(min-width: 640px) 10vw, 22vw" className="object-cover" />
               </li>
             ))}
@@ -212,7 +212,7 @@ function CardsBlock({ section, background }: { section: Extract<ContentSection, 
     <>
       <SectionHeading eyebrow={section.eyebrow} title={section.title} description={section.intro} />
       <div className="mt-12 grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="relative min-h-[16rem] overflow-hidden rounded-3xl sm:min-h-[22rem]">
+        <Reveal className="relative min-h-[16rem] overflow-hidden rounded-lg sm:min-h-[22rem]">
           <Image
             src={section.image.src}
             alt={section.image.alt}
@@ -240,7 +240,7 @@ function ChecklistTiles({ section, tiles }: { section: Extract<ContentSection, {
               key={item}
               as="li"
               delay={index * 80}
-              className={`group relative overflow-hidden rounded-3xl bg-brand-primary-dark ${index === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}
+              className={`group relative overflow-hidden rounded-lg bg-brand-primary-dark ${index === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2" : ""}`}
             >
               {tile && (
                 <Image

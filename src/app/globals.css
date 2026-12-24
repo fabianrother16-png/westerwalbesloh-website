@@ -66,7 +66,7 @@
   }
 
   body {
-    background-color: var(--color-brand-sand);
+    background-color: #fff;
     color: var(--color-brand-ink);
   }
 
@@ -414,5 +414,30 @@ html:not([data-winter-break="over"]) :is(.hero-regular, .winter-off) {
 @media (min-width: 1024px) {
   html {
     font-size: 106.25%;
+  }
+}
+
+/* Konzept 3: langsam laufender Filmstreifen mit Projektfotos auf der Startseite. */
+.filmstrip {
+  overflow: hidden;
+}
+.filmstrip-track {
+  padding-inline: 1.25rem;
+  animation: filmstrip 70s linear infinite;
+}
+.filmstrip:hover .filmstrip-track {
+  animation-play-state: paused;
+}
+@keyframes filmstrip {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filmstrip {
+    overflow-x: auto;
+  }
+  .filmstrip-track {
+    animation: none;
   }
 }

@@ -10,7 +10,7 @@ export function Partners() {
     <div className="border-y border-brand-border bg-white py-14">
       <Container>
         <Reveal>
-          <p className="text-center text-xs font-semibold uppercase tracking-[0.14em] text-brand-ink-soft">
+          <p className="text-center text-base font-medium text-brand-ink-soft">
             Zertifizierter Fachbetrieb mit starken Partnern
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-5">
