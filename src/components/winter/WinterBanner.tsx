@@ -1,111 +1,35 @@
-"use client";
-
-import { useRef, useState, type PointerEvent } from "react";
-import { IconSnowflake } from "@/components/icons/UiIcons";
+import { IconPhone, IconSnowflake } from "@/components/icons/UiIcons";
 import { winterBreak } from "@/data/winterBreak";
 
-const COPIES = 10;
-
-/** Moves the running CSS animation by hand, so dragging and the ticker never fight each other. */
-function shiftTicker(track: HTMLElement, pixels: number) {
-  const animation = track.getAnimations()[0];
-  const duration = Number(animation?.effect?.getComputedTiming().duration);
-  if (!animation || !duration) return;
-  const next = Number(animation.currentTime ?? 0) - (pixels / (track.scrollWidth / 2)) * duration;
-  animation.currentTime = ((next % duration) + duration) % duration;
-}
-
-/** Home page only: slim ticker with the winter break dates and the emergency number. */
+/**
+ * Home page only: the winter break notice, drawn as a roller shutter that comes down once on page load.
+ * The slats and the movement live in globals.css (.winter-shutter).
+ */
 export function WinterBanner() {
-  const [paused, setPaused] = useState(false);
-  const drag = useRef({ x: 0, time: 0, speed: 0, moved: 0, active: false, frame: 0 });
-
-  function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    cancelAnimationFrame(drag.current.frame);
-    drag.current = { x: event.clientX, time: event.timeStamp, speed: 0, moved: 0, active: true, frame: 0 };
-  }
-
-  function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    const state = drag.current;
-    if (!state.active) return;
-    const distance = event.clientX - state.x;
-    state.speed = distance / Math.max(event.timeStamp - state.time, 1);
-    state.moved += Math.abs(distance);
-    state.x = event.clientX;
-    state.time = event.timeStamp;
-    // Capture only once it is a real swipe, so a tap on the phone number stays a tap.
-    if (state.moved > 6) event.currentTarget.setPointerCapture(event.pointerId);
-    shiftTicker(event.currentTarget, distance);
-  }
-
-  function onPointerEnd(event: PointerEvent<HTMLDivElement>) {
-    const state = drag.current;
-    if (!state.active) return;
-    state.active = false;
-    const track = event.currentTarget;
-    let last = performance.now();
-    const glide = (now: number) => {
-      const elapsed = now - last;
-      last = now;
-      shiftTicker(track, state.speed * elapsed);
-      state.speed *= Math.exp(-elapsed / 325);
-      if (Math.abs(state.speed) > 0.02) state.frame = requestAnimationFrame(glide);
-    };
-    state.frame = requestAnimationFrame(glide);
-  }
-
   return (
-    <aside
-      aria-label="Winterpause"
-      className="winter-banner flex items-center overflow-hidden bg-brand-primary-dark text-white"
-    >
-      <div className="min-w-0 flex-1 overflow-hidden">
-        <div
-          className="winter-track flex w-max touch-pan-y select-none"
-          data-paused={paused}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerEnd}
-          onPointerCancel={onPointerEnd}
-          onDragStart={(event) => event.preventDefault()}
-          onClickCapture={(event) => {
-            if (drag.current.moved > 6) event.preventDefault();
-          }}
-        >
-          {/* The first copy is the real one, the others only fill the endless loop. */}
-          {Array.from({ length: COPIES }, (_, index) => (
-            <p
-              key={index}
-              aria-hidden={index > 0}
-              className="flex shrink-0 items-center gap-x-3 py-2 pr-12 text-sm whitespace-nowrap sm:text-base"
-            >
-              <IconSnowflake strokeWidth={1.2} className="h-5 w-5 shrink-0 text-brand-accent-soft" />
-              <strong>Winterpause {winterBreak.period}</strong>
-              <span className="text-white/85">Ab Montag, den 04.01.2027, sind wir wieder da.</span>
-              <span>
-                Notfallnummer:{" "}
-                <a
-                  href={winterBreak.emergencyHref}
-                  tabIndex={index > 0 ? -1 : undefined}
-                  className="inline-block py-1.5 font-bold underline underline-offset-4 focus-visible:outline-white"
-                >
-                  {winterBreak.emergencyDisplay}
-                </a>
-              </span>
+    <aside aria-label="Winterpause" className="winter-banner relative overflow-hidden bg-brand-primary-dark text-white">
+      <div aria-hidden="true" className="winter-shutter absolute inset-0" />
+      <div className="winter-text relative mx-auto flex max-w-(--container-content) flex-col gap-4 px-5 pt-5 pb-7 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8 sm:pt-5 sm:pb-8">
+        <div className="flex items-center gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-brand-primary sm:h-14 sm:w-14">
+            <IconSnowflake strokeWidth={1.4} className="h-7 w-7 sm:h-8 sm:w-8" />
+          </span>
+          <div>
+            <p className="text-[1.0625rem] leading-snug font-bold sm:text-xl">Rollladen unten: Winterpause</p>
+            <p className="mt-0.5 text-base leading-snug text-white/90">
+              <span className="block sm:inline">{winterBreak.period}.</span> Ab <span className="hidden sm:inline">Montag, </span>
+              {winterBreak.backOn} sind wir wieder da.
             </p>
-          ))}
+          </div>
         </div>
+        <a
+          href={winterBreak.emergencyHref}
+          className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2.5 rounded-full bg-white px-6 text-base font-semibold whitespace-nowrap text-brand-primary-dark transition-colors hover:bg-brand-accent-soft focus-visible:outline-white"
+        >
+          <IconPhone className="h-5 w-5" />
+          Notfall: {winterBreak.emergencyDisplay}
+        </a>
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused((value) => !value)}
-        aria-label={paused ? "Laufband fortsetzen" : "Laufband anhalten"}
-        className="winter-toggle flex h-11 w-11 shrink-0 items-center justify-center text-white/75 transition-colors hover:text-white focus-visible:-outline-offset-4 focus-visible:outline-white"
-      >
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-4 w-4">
-          <path d={paused ? "M7 4.5v15l12-7.5z" : "M6.5 5h4v14h-4zM13.5 5h4v14h-4z"} />
-        </svg>
-      </button>
     </aside>
   );
 }
