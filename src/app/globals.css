@@ -236,8 +236,8 @@
 }
 
 /* Winter break ticker on the home page (components/winter). Outside the layers, so it wins over utility classes. */
-html[data-winter-break="over"] :is(.winter-banner, .hero-winter, .winter-on),
-html:not([data-winter-break="over"]) :is(.hero-regular, .winter-off) {
+html[data-winter-break="over"] :is(.winter-banner, .winter-on),
+html:not([data-winter-break="over"]) .winter-off {
   display: none;
 }
 
