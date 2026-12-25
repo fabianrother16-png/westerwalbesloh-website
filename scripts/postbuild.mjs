@@ -13,6 +13,8 @@ let after = 0;
 async function walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const path = join(dir, entry.name);
+    // Startbild der Startseite: volle Auflösung und Originalqualität, nicht verkleinern.
+    if (path === join(root, "home", "start")) continue;
     if (entry.isDirectory()) await walk(path);
     else await optimize(path);
   }

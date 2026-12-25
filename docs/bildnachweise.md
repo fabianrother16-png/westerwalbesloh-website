@@ -61,6 +61,11 @@ Projekte“. Auf der Website weist das Impressum darauf hin.
 | `produkte/steuerung-antriebe/hero-tablet.jpg` | KI-Illustration |
 | `produkte/steuerung-antriebe/card-somfy-set.jpg` | KI-Illustration |
 
+## Hintergrundbild der Startseite
+
+`home/start/markise-terrasse.jpg` ist dasselbe Herstellerbild wie
+`produkte/markisen/halbkassette.jpg` (2400 x 1350, unverändert, wird beim Bauen nicht verkleinert).
+
 ## Eigene Fotos von Westerwalbesloh
 
 Team-, Montage- und Projektfotos (u. a. `team/`, `projekte/`, `home/team-treppe.jpg`,

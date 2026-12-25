@@ -210,16 +210,23 @@ export function VisitSection() {
     <section className="relative overflow-hidden bg-brand-ink">
       <div className="relative h-[34rem] sm:h-[40rem]">
         <Image
-          src="/images/home/firmensitz.jpg"
-          alt="Firmensitz von Westerwalbesloh an der Elsässer Straße in Gütersloh"
+          src="/images/home/start/markise-terrasse.jpg"
+          alt="Helles Wohnhaus mit ausgefahrener Markise über der Terrasse"
           fill
           sizes="100vw"
-          className="object-cover object-[30%_center]"
+          className="object-cover object-[20%_center] sm:object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-brand-ink/10 to-brand-ink/50" />
       </div>
       <Container className="absolute inset-x-0 bottom-0 pb-8 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2 sm:pb-0">
         <div className="ml-auto max-w-md rounded-md bg-white p-7 sm:p-9">
+          <Image
+            src="/images/home/firmensitz.jpg"
+            alt="Firmensitz von Westerwalbesloh an der Elsässer Straße in Gütersloh"
+            width={2352}
+            height={1555}
+            sizes="380px"
+            className="mb-5 hidden aspect-[5/2] w-full rounded-md object-cover object-[center_40%] sm:block"
+          />
           <p className="text-base font-medium text-brand-accent">Hier sitzen wir</p>
           <p className="mt-2 text-3xl font-medium tracking-[-0.03em] text-brand-ink">Werkstatt und Büro in Gütersloh</p>
           <p className="mt-4 text-lg leading-relaxed text-brand-ink-soft">
