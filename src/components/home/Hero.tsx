@@ -16,15 +16,15 @@ export function Hero() {
   return (
     <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-primary text-white sm:min-h-[calc(100svh-5.5rem)]">
       <Image
-        src="/images/home/start/markise-terrasse.jpg"
-        alt="Helles Wohnhaus mit ausgefahrener Markise über der Terrasse"
+        src="/images/home/start/fenster-ausblick.jpg"
+        alt="Wohnraum mit vier großen Fenstern, Sonnenschutz-Rollos und Blick ins Grüne"
         fill
         loading="eager"
         fetchPriority="high"
         sizes="100vw"
-        className="hero-zoom object-cover object-[62%_center]"
+        className="hero-zoom object-cover object-[36%_center] sm:object-[center_35%]"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-brand-primary-dark/85 via-brand-primary-dark/45 to-transparent" />
+      <div className="absolute inset-0 bg-brand-primary-dark/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-brand-primary-dark/95 sm:via-brand-primary-dark/65 sm:to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-brand-primary-dark/80 via-transparent to-transparent" />
 
       {/* Live sun card on large screens, on the photo side of the hero. */}

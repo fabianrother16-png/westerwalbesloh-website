@@ -63,8 +63,9 @@ Projekte“. Auf der Website weist das Impressum darauf hin.
 
 ## Hintergrundbild der Startseite
 
-`home/start/markise-terrasse.jpg` ist dasselbe Herstellerbild wie
-`produkte/markisen/halbkassette.jpg` (2400 x 1350, unverändert, wird beim Bauen nicht verkleinert).
+`home/start/fenster-ausblick.jpg` (2908 x 2009, rechts und unten beschnitten, wird beim Bauen nicht verkleinert): Foto von Clay Banks
+auf Unsplash, https://unsplash.com/photos/modern-living-room-with-autumn-view-mPWyHHHhyEo
+("Free to use under the Unsplash License", geprüft am 26.12.2026: gewerblich nutzbar, Namensnennung nicht nötig).
 
 ## Eigene Fotos von Westerwalbesloh
 
