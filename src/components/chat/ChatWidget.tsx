@@ -162,6 +162,15 @@ export function ChatWidget() {
         </span>
       </button>
 
+      {/* On phones the page behind the chat is dimmed, so nothing shows through around the panel. */}
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={closeChat}
+          className="fixed inset-0 z-50 bg-brand-primary-dark/85 backdrop-blur-md sm:hidden"
+        />
+      )}
+
       {open && (
         <div className="fixed inset-x-4 bottom-24 z-50 flex h-[min(32rem,70vh)] flex-col overflow-hidden rounded-3xl border border-brand-border bg-white shadow-2xl sm:inset-x-auto sm:right-7 sm:w-96">
           <div className="flex items-center gap-3 bg-brand-primary px-5 py-4 text-white">

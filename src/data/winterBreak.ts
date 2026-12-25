@@ -1,11 +1,13 @@
 /**
- * Betriebliche Winterpause: Daten für das Laufband oben auf der Startseite.
+ * Betriebliche Winterpause: Daten für den Hinweis oben auf der Startseite.
  *
  * Es blendet sich ab `endsAt` im Browser von selbst aus, ohne neuen Upload. Für die nächste Pause Daten und Texte anpassen. Zum vollständigen Entfernen <WinterBanner /> in page.tsx,
  * winterBreakScript in layout.tsx und den CSS-Block in globals.css löschen.
  */
 export const winterBreak = {
   period: "19.12.2026 – 03.01.2027",
+  /** Erster Arbeitstag nach der Pause. */
+  backOn: "04.01.2027",
   /** Montag, 04.01.2027, 0:00 Uhr deutscher Zeit. */
   endsAt: "2027-01-04T00:00:00+01:00",
   emergencyDisplay: "0176 24808890",

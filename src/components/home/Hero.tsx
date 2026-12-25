@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -10,29 +10,38 @@ import { company } from "@/data/company";
 
 const headline = "Sonnenschutz für Ihr Zuhause im Raum Gütersloh und OWL";
 
+const { props: phonePhoto } = getImageProps({
+  src: "/images/home/start/neubau-markise-handy.jpg",
+  alt: "",
+  width: 1500,
+  height: 1467,
+  loading: "eager",
+  fetchPriority: "high",
+});
+
 export function Hero() {
   const yearsExperience = new Date().getFullYear() - company.founded;
 
   return (
-    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-primary text-white sm:min-h-[calc(100svh-5.5rem)]">
-      <Image
-        src="/images/home/start/fenster-ausblick.jpg"
-        alt="Wohnraum mit vier großen Fenstern, Sonnenschutz-Rollos und Blick ins Grüne"
-        fill
-        loading="eager"
-        fetchPriority="high"
-        sizes="100vw"
-        className="hero-zoom object-cover object-[36%_center] sm:object-[center_35%]"
-      />
-      <div className="absolute inset-0 bg-brand-primary-dark/40 sm:bg-transparent sm:bg-gradient-to-r sm:from-brand-primary-dark/95 sm:via-brand-primary-dark/65 sm:to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-brand-primary-dark/80 via-transparent to-transparent" />
+    <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-primary-dark text-white sm:min-h-[calc(100svh-5.5rem)]">
+      {/* Photo without text on top of the main motif: above the text on phones, on the right on larger screens. */}
+      <div className="hero-photo absolute inset-x-0 top-0 h-[24rem] overflow-hidden sm:bottom-0 sm:left-[36%] sm:h-auto">
+        <picture>
+          <source media="(min-width: 640px)" srcSet="/images/home/start/neubau-markise.jpg" />
+          <img
+            {...phonePhoto}
+            alt="Neubau mit ausgefahrener Markise und Raffstore, montiert von Westerwalbesloh"
+            className="hero-zoom h-full w-full object-cover object-[70%_40%] sm:object-[50%_75%]"
+          />
+        </picture>
+      </div>
 
       {/* Live sun card on large screens, on the photo side of the hero. */}
       <div className="absolute top-1/2 right-[max(2rem,calc((100vw_-_var(--container-content))/2_+_2rem))] z-10 hidden -translate-y-1/2 xl:block">
         <LiveSun latitude={company.geo.latitude} longitude={company.geo.longitude} />
       </div>
 
-      <div className="relative mx-auto w-full max-w-(--container-content) px-5 pt-28 pb-12 sm:px-8 sm:pb-24">
+      <div className="relative mx-auto w-full max-w-(--container-content) px-5 pt-60 pb-12 sm:pt-28 sm:px-8 sm:pb-24">
         <Reveal>
           <Badge tone="dark">
             <IconStar className="h-3.5 w-3.5 text-brand-accent-soft" />

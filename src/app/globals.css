@@ -235,39 +235,55 @@
   }
 }
 
-/* Winter break ticker on the home page (components/winter). Outside the layers, so it wins over utility classes. */
+/* Winter break notice on the home page (components/winter). Outside the layers, so it wins over utility classes. */
 html[data-winter-break="over"] :is(.winter-banner, .winter-on),
 html:not([data-winter-break="over"]) .winter-off {
   display: none;
 }
 
-.winter-track {
-  animation: marquee 110s linear infinite;
+/* Roller shutter: slats with a light top edge and a shadow gap, closed off by the bottom rail. */
+.winter-shutter {
+  border-bottom: 9px solid var(--color-brand-accent-soft);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.1) 0 1px,
+    rgb(255 255 255 / 0.05) 1px 9px,
+    transparent 9px 16px,
+    rgb(0 0 0 / 0.17) 16px 18px
+  );
+  animation: winter-shutter-down 1.1s cubic-bezier(0.3, 0.7, 0.3, 1) both;
 }
 
-.winter-track:hover,
-.winter-track:focus-within,
-.winter-track[data-paused="true"] {
-  animation-play-state: paused;
+.winter-text {
+  animation: winter-text-in 0.5s ease-out 0.7s both;
 }
 
-/* Without motion: one copy, standing still and wrapping where needed. */
+@keyframes winter-shutter-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes winter-text-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .winter-track {
-    width: 100%;
-    justify-content: center;
+  .winter-shutter,
+  .winter-text {
     animation: none;
   }
+}
 
-  .winter-track > p {
-    flex-shrink: 1;
-    flex-wrap: wrap;
-    padding-inline: 1.25rem;
-    white-space: normal;
-  }
+/* Start photo: it melts into the blue where the text begins, below on phones, on the left on larger screens. */
+.hero-photo {
+  mask-image: linear-gradient(to bottom, #000 42%, transparent 82%);
+}
 
-  .winter-track > p + p,
-  .winter-toggle {
-    display: none;
+@media (width >= 40rem) {
+  .hero-photo {
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.55) 22%, #000 48%);
   }
 }
