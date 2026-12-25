@@ -210,8 +210,8 @@ export function VisitSection() {
     <section className="relative overflow-hidden bg-brand-ink">
       <div className="relative h-[34rem] sm:h-[40rem]">
         <Image
-          src="/images/home/start/markise-terrasse.jpg"
-          alt="Helles Wohnhaus mit ausgefahrener Markise über der Terrasse"
+          src="/images/home/start/fenster-ausblick.jpg"
+          alt="Wohnraum mit vier großen Fenstern, Sonnenschutz-Rollos und Blick ins Grüne"
           fill
           sizes="100vw"
           className="object-cover object-[20%_center] sm:object-center"

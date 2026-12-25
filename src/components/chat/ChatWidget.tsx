@@ -61,10 +61,17 @@ export function ChatWidget() {
   const [error, setError] = useState<string | null>(null);
   const [mode, setMode] = useState<"ai" | "faq">("ai");
   const scrollRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   // Text typed before dictation started stays in front of the spoken words.
   const dictationBaseRef = useRef("");
   const dictation = useDictation((spoken) => setInput([dictationBaseRef.current, spoken].filter(Boolean).join(" ")));
   const [dictationInfo, setDictationInfo] = useState<"hidden" | "shown" | "accepted">("hidden");
+
+  function closeChat() {
+    dictation.stop();
+    setOpen(false);
+    toggleRef.current?.focus();
+  }
 
   function startDictation() {
     dictationBaseRef.current = input.trim();
@@ -135,12 +142,19 @@ export function ChatWidget() {
   }
 
   return (
-    <>
+    <div
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && open) closeChat();
+      }}
+    >
+      {/* On phones the open panel covers this button, so the panel header has its own close button. */}
       <button
-        onClick={() => setOpen((value) => !value)}
+        ref={toggleRef}
+        type="button"
+        onClick={() => (open ? closeChat() : setOpen(true))}
         className="fixed bottom-21 right-5 z-50 flex items-center gap-2.5 rounded-full bg-brand-accent px-5 py-4 text-sm font-semibold text-white shadow-xl shadow-brand-accent/30 transition-transform hover:scale-105 sm:bottom-7 sm:right-7"
         aria-expanded={open}
-        aria-label="Sonnenschutz-Berater öffnen"
+        aria-label={open ? "Chat schließen" : "Sonnenschutz-Berater öffnen"}
       >
         {open ? <IconClose className="h-5 w-5" /> : <IconSparkles className="h-5 w-5" />}
         <span className="hidden sm:inline">
@@ -156,6 +170,15 @@ export function ChatWidget() {
               <p className="text-sm font-semibold">Sonnenschutz-Berater</p>
               <p className="text-xs text-white/60">Digitaler Assistent von {company.shortName}</p>
             </div>
+            <button
+              type="button"
+              onClick={closeChat}
+              aria-label="Chat schließen"
+              title="Chat schließen"
+              className="-my-1 -mr-2 ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30 focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <IconClose className="h-6 w-6" />
+            </button>
           </div>
 
           <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
@@ -296,6 +319,6 @@ export function ChatWidget() {
           </p>
         </div>
       )}
-    </>
+    </div>
   );
 }
