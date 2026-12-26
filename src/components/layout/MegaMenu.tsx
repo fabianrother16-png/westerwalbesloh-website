@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ProductIcon, ServiceIcon } from "@/components/icons/ProductIcons";
 import { IconArrowRight, IconChevronDown } from "@/components/icons/UiIcons";
 import type { ProductIconKey, ServiceIconKey } from "@/types";
@@ -17,7 +17,8 @@ export type MegaMenuEntry = {
 };
 
 /**
- * Header dropdown that opens on hover or keyboard focus. Product entries show a photo; the photos are only
+ * Header dropdown. The mouse opens it on hover. With the keyboard it only opens through its arrow button (Enter,
+ * Space or arrow down), so tabbing through the header goes past it instead of opening it. Product entries show a photo; the photos are only
  * requested once the menu is opened for the first time, so they never slow down the page itself.
  */
 export function MegaMenu({
@@ -38,35 +39,85 @@ export function MegaMenu({
 }) {
   const cards = wide || Boolean(columns);
   const [armed, setArmed] = useState(false);
-  const [suppressed, setSuppressed] = useState(false);
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
 
-  const close = () => {
-    setSuppressed(true);
-    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+  const show = () => {
+    setArmed(true);
+    setOpen(true);
   };
+  const close = () => setOpen(false);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      const root = rootRef.current;
+      const focusInside = root?.contains(document.activeElement) ?? false;
+      if (event.key === "Escape") {
+        if (panelRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
+        setOpen(false);
+      } else if (!focusInside && !["Shift", "Control", "Alt", "Meta"].includes(event.key)) {
+        // The mouse merely rests on the menu while the page is used with the keyboard.
+        setOpen(false);
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   return (
     <div
-      className={`group flex h-full items-center ${wide ? "" : "relative"}`}
-      onPointerEnter={() => setArmed(true)}
-      onFocus={() => setArmed(true)}
+      ref={rootRef}
+      className={`flex h-full items-center ${wide ? "" : "relative"}`}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") show();
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") close();
+      }}
+      onBlur={(event) => {
+        // Focus moved on to another part of the page. A null target means the window lost focus or the mouse was used.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+      }}
     >
       <Link
         href={overviewHref}
         onClick={close}
-        // After a click the menu stays closed until the trigger is hovered or focused again.
-        onPointerEnter={() => setSuppressed(false)}
-        onFocus={() => setSuppressed(false)}
-        className="flex items-center gap-1 py-2 text-sm font-medium text-brand-ink-soft transition-colors hover:text-brand-primary"
+        className="py-2 text-sm font-medium text-brand-ink-soft transition-colors hover:text-brand-primary"
       >
         {label}
-        <IconChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
       </Link>
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={`Menü ${label} ${open ? "schließen" : "öffnen"}`}
+        // With the mouse the menu is already open from hovering, so only keyboard and touch toggle it.
+        onClick={(event) => {
+          const mouse = (event.nativeEvent as PointerEvent).pointerType === "mouse";
+          if (open && !mouse) close();
+          else show();
+        }}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown") return;
+          event.preventDefault();
+          show();
+        }}
+        className="-mr-1.5 flex h-8 w-6 items-center focus-visible:-outline-offset-1 focus-visible:shadow-none! justify-center rounded text-brand-ink-soft transition-colors hover:text-brand-primary"
+      >
+        <IconChevronDown className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`} />
+      </button>
 
       <div
-        className={`invisible absolute top-full z-50 translate-y-1 opacity-0 transition-all duration-150 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 ${
+        ref={panelRef}
+        id={panelId}
+        className={`absolute top-full z-50 transition-all duration-150 ${open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"} ${
           wide ? "inset-x-0" : columns ? "left-1/2 w-[40rem] -translate-x-1/2" : "left-1/2 w-[30rem] -translate-x-1/2"
-        } ${suppressed ? "!invisible !opacity-0" : ""}`}
+        }`}
       >
         <div className={wide ? "mx-auto max-w-(--container-content) px-5 sm:px-8" : ""}>
           <div className="rounded-3xl border border-brand-border bg-white p-3 shadow-2xl shadow-brand-ink/10">
