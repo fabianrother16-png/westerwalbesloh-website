@@ -24,14 +24,14 @@ export function Hero() {
 
   return (
     <section className="relative flex min-h-[calc(100svh-4.5rem)] items-end overflow-hidden bg-brand-primary-dark text-white sm:min-h-[calc(100svh-5.5rem)]">
-      {/* Photo without text on top of the main motif: above the text on phones, on the right on larger screens. */}
-      <div className="hero-photo absolute inset-x-0 top-0 h-[24rem] overflow-hidden sm:bottom-0 sm:left-[36%] sm:h-auto">
+      {/* Photo without text on top of the main motif: above the text on phones, on the right on laptops. */}
+      <div className="hero-photo absolute inset-x-0 top-0 h-[24rem] overflow-hidden lg:bottom-0 lg:left-[36%] lg:h-auto">
         <picture>
-          <source media="(min-width: 640px)" srcSet="/images/home/start/neubau-markise.jpg" />
+          <source media="(min-width: 1024px)" srcSet="/images/home/start/neubau-markise.jpg" />
           <img
             {...phonePhoto}
             alt="Neubau mit ausgefahrener Markise und Raffstore, montiert von Westerwalbesloh"
-            className="hero-zoom h-full w-full object-cover object-[70%_40%] sm:object-[50%_75%]"
+            className="hero-zoom h-full w-full object-cover object-[70%_40%] lg:object-[50%_75%]"
           />
         </picture>
       </div>
@@ -41,7 +41,7 @@ export function Hero() {
         <LiveSun latitude={company.geo.latitude} longitude={company.geo.longitude} />
       </div>
 
-      <div className="relative mx-auto w-full max-w-(--container-content) px-5 pt-60 pb-12 sm:pt-28 sm:px-8 sm:pb-24">
+      <div className="relative mx-auto w-full max-w-(--container-content) px-5 pt-60 pb-12 sm:px-8 sm:pb-24 lg:pt-28">
         <Reveal>
           <Badge tone="dark">
             <IconStar className="h-3.5 w-3.5 text-brand-accent-soft" />

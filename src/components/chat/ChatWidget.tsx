@@ -86,6 +86,16 @@ export function ChatWidget() {
     startDictation();
   }
 
+  // On the document, so Escape also works after a click on plain text inside the panel.
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") closeChat();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  });
+
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
   }, [messages, loading]);
@@ -142,11 +152,7 @@ export function ChatWidget() {
   }
 
   return (
-    <div
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && open) closeChat();
-      }}
-    >
+    <div>
       {/* On phones the open panel covers this button, so the panel header has its own close button. */}
       <button
         ref={toggleRef}

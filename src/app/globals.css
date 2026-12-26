@@ -277,13 +277,13 @@ html:not([data-winter-break="over"]) .winter-off {
   }
 }
 
-/* Start photo: it melts into the blue where the text begins, below on phones, on the left on larger screens. */
+/* Start photo: it melts into the blue where the text begins, below on phones and tablets, on the left on laptops. */
 .hero-photo {
   mask-image: linear-gradient(to bottom, #000 42%, transparent 82%);
 }
 
-@media (width >= 40rem) {
+@media (width >= 64rem) {
   .hero-photo {
-    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.55) 22%, #000 48%);
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 0.45) 26%, #000 56%);
   }
 }
