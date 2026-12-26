@@ -16,6 +16,10 @@ export type MegaMenuEntry = {
   serviceIcon?: ServiceIconKey;
 };
 
+/** Sent when a menu opens, so that any other open menu closes. */
+const MENU_OPENED = "megamenu:opened";
+const SCROLL_KEYS = ["PageUp", "PageDown", "Home", "End"];
+
 /**
  * Header dropdown. The mouse opens it on hover. With the keyboard it only opens through its arrow button (Enter,
  * Space or arrow down), so tabbing through the header goes past it instead of opening it. Product entries show a photo; the photos are only
@@ -48,6 +52,7 @@ export function MegaMenu({
   const show = () => {
     setArmed(true);
     setOpen(true);
+    window.dispatchEvent(new CustomEvent(MENU_OPENED, { detail: panelId }));
   };
   const close = () => setOpen(false);
 
@@ -59,14 +64,36 @@ export function MegaMenu({
       if (event.key === "Escape") {
         if (panelRef.current?.contains(document.activeElement)) buttonRef.current?.focus();
         setOpen(false);
+      } else if (SCROLL_KEYS.includes(event.key)) {
+        setOpen(false);
       } else if (!focusInside && !["Shift", "Control", "Alt", "Meta"].includes(event.key)) {
         // The mouse merely rests on the menu while the page is used with the keyboard.
         setOpen(false);
       }
     }
+    function onPointerDown(event: PointerEvent) {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    }
+    function onOtherMenu(event: Event) {
+      if ((event as CustomEvent<string>).detail !== panelId) setOpen(false);
+    }
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener(MENU_OPENED, onOtherMenu);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener(MENU_OPENED, onOtherMenu);
+    };
+  }, [open, panelId]);
+
+  /** Arrow down and up walk through the entries of the open menu. */
+  const moveFocus = (step: 1 | -1) => {
+    const links = [...(panelRef.current?.querySelectorAll<HTMLElement>("a") ?? [])];
+    const index = links.indexOf(document.activeElement as HTMLElement) + step;
+    if (index < 0) buttonRef.current?.focus();
+    else links[Math.min(index, links.length - 1)]?.focus();
+  };
 
   return (
     <div
@@ -105,7 +132,8 @@ export function MegaMenu({
         onKeyDown={(event) => {
           if (event.key !== "ArrowDown") return;
           event.preventDefault();
-          show();
+          if (open) moveFocus(1);
+          else show();
         }}
         className="-mr-1.5 flex h-8 w-6 items-center focus-visible:-outline-offset-1 focus-visible:shadow-none! justify-center rounded text-brand-ink-soft transition-colors hover:text-brand-primary"
       >
@@ -115,6 +143,11 @@ export function MegaMenu({
       <div
         ref={panelRef}
         id={panelId}
+        onKeyDown={(event) => {
+          if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+          event.preventDefault();
+          moveFocus(event.key === "ArrowDown" ? 1 : -1);
+        }}
         className={`absolute top-full z-50 transition-all duration-150 ${open ? "visible translate-y-0 opacity-100" : "invisible translate-y-1 opacity-0"} ${
           wide ? "inset-x-0" : columns ? "left-1/2 w-[40rem] -translate-x-1/2" : "left-1/2 w-[30rem] -translate-x-1/2"
         }`}

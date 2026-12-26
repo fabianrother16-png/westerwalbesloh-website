@@ -72,6 +72,8 @@ export default function RootLayout({
         >
           Zum Inhalt springen
         </a>
+        {/* Early in the page, so keyboard users reach the choice first. */}
+        <CookieBanner />
         <Header />
         <main id="main-content" className="flex-1">
           {children}
@@ -79,7 +81,6 @@ export default function RootLayout({
         <Footer />
         <ChatWidget />
         <MobileStickyBar />
-        <CookieBanner />
         <Analytics />
       </body>
     </html>
